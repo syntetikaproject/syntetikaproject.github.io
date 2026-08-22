@@ -1,4 +1,12 @@
 const ARTWORKS = [
+    {
+        id: 5,
+        title: 'Syntetika: Living Skin at Hotel Tugu Malang',
+        category: 'projection',
+        year: '2024',
+        thumbnail: 'images/artworks/syntetika-tugu-malang.jpg',
+        description: 'Proyek kolaborasi imersif bersama Erfansyah Anandata dan tim Holution, mengubah Hotel Tugu Malang menjadi "kulit yang hidup" melalui real-time video mapping, instalasi laser, dan pendaran cahaya yang merespons arsitektur kolonial hotel.'
+    },
     // Ganti contoh di bawah ini dengan karya asli.
     //thumbnail boleh dikosongkan untuk menggunakan placeholder gradient.
     {
