@@ -9,11 +9,11 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 const phrases = [
-    'Sedang belajar...',
     'Eksperimen & eksplorasi',
-    'Mencoba menghubungkan suara & visual',
+    'Menghubungkan suara & visual',
     'Belajar teknologi untuk seni',
-    'Proses, bukan hasil akhir'
+    'Proses, bukan hasil akhir',
+    'Menciptakan ruang dari kode'
 ];
 
 function initTypedText() {
@@ -114,6 +114,9 @@ function initFormSubmit() {
     const form = document.querySelector('.contact-form');
     if (!form) return;
 
+    const action = form.getAttribute('action');
+    if (action && action !== '#') return;
+
     form.addEventListener('submit', (e) => {
         e.preventDefault();
         const btn = form.querySelector('button[type="submit"]');
@@ -132,24 +135,24 @@ function initFormSubmit() {
 }
 
 function initActiveNavLink() {
-    const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nav-menu a');
+    const path = window.location.pathname;
 
-    window.addEventListener('scroll', () => {
-        let current = '';
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop - 120;
-            if (window.scrollY >= sectionTop) {
-                current = section.getAttribute('id');
-            }
-        });
+    navLinks.forEach(link => {
+        link.classList.remove('active');
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('#')) return;
 
-        navLinks.forEach(link => {
-            link.style.color = '';
-            if (link.getAttribute('href') === `#${current}`) {
-                link.style.color = 'var(--accent)';
-            }
-        });
+        const resolver = document.createElement('a');
+        resolver.href = href;
+        const linkPath = resolver.pathname;
+
+        const isCurrent = path === linkPath || path === linkPath.replace('index.html', '');
+        const isBlogUnderLab = path.startsWith('/blog/') && linkPath.endsWith('/lab.html');
+
+        if (isCurrent || isBlogUnderLab) {
+            link.classList.add('active');
+        }
     });
 }
 

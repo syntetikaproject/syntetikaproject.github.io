@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak — Syntetika Project</title>
+    <meta name="description" content="Hubungi Syntetika untuk kolaborasi, pertanyaan, atau booking.">
+    <meta property="og:title" content="Kontak — Syntetika Project">
+    <meta property="og:description" content="Hubungi Syntetika untuk kolaborasi, pertanyaan, atau booking.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://syntetikaproject.github.io/contact.html">
+    <meta property="og:image" content="https://syntetikaproject.github.io/images/performance.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#060606">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/contact.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Syntetika<span class="dot">.</span></a>
+            <ul class="nav-menu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="artwork.html">Karya</a></li>
+                <li><a href="projects.html">Proyek</a></li>
+                <li><a href="lab.html">Lab</a></li>
+                <li><a href="contact.html" class="active">Kontak</a></li>
+            </ul>
+            <button class="nav-toggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Kontak</h1>
+            <p>Kolaborasi, pertanyaan, atau sekadar menyapa.</p>
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-info-card">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email</h3>
+                            <a href="mailto:Danartriyudistira@gmail.com">Danartriyudistira@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <i class="fab fa-instagram"></i>
+                        <div>
+                            <h3>Instagram</h3>
+                            <a href="https://instagram.com/synt.etika" target="_blank" rel="noopener">@synt.etika</a>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <i class="fab fa-github"></i>
+                        <div>
+                            <h3>GitHub</h3>
+                            <a href="https://github.com/danartriyudistira" target="_blank" rel="noopener">danartriyudistira</a>
+                        </div>
+                    </div>
+                    <div class="contact-info-card">
+                        <i class="fas fa-file-pdf"></i>
+                        <div>
+                            <h3>Profil</h3>
+                            <a href="assets/Danar%20Syntetika%20Profile.pdf" target="_blank" rel="noopener">Download Profil (PDF)</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrapper">
+                    <h2>Kirim Pesan</h2>
+                    <p>Isi form di bawah dan saya akan membalas secepatnya.</p>
+                    <form class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                        <input type="text" name="_gotcha" style="display:none">
+                        <div class="form-group">
+                            <label for="name">Nama</label>
+                            <input type="text" id="name" name="name" placeholder="Nama kamu" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="email@kamu.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subjek</label>
+                            <input type="text" id="subject" name="subject" placeholder="Kolaborasi / Pertanyaan / Booking">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Pesan</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Tulis pesanmu di sini..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Kirim Pesan
+                        </button>
+                    </form>
+                    <div id="form-status" class="form-status"></div>
+                    <p class="formspree-note">
+                        * Ganti <code>YOUR_FORM_ID</code> dengan ID Formspree milikmu agar form berfungsi.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-brand">
+                <span class="footer-logo">Syntetika</span>
+                <p>Project by Danartri — Experimental tools & multimedia experiences.</p>
+                <a href="assets/Danar%20Syntetika%20Profile.pdf" target="_blank" rel="noopener" class="footer-cv">
+                    <i class="fas fa-file-pdf"></i> Download Profil (PDF)
+                </a>
+            </div>
+            <div class="footer-socials">
+                <a href="https://github.com/danartriyudistira" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://instagram.com/synt.etika" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p class="footer-copy">&copy; 2026 Syntetika Project. Dibuat dengan <i class="fas fa-heart"></i> dan rasa ingin tahu.</p>
+        </div>
+    </footer>
+
+    <a href="#home" class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script src="js/contact.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

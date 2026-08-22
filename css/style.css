@@ -798,3 +798,91 @@ section { padding: 100px 0; }
 
     .instagram-cta { flex-direction: column; text-align: center; }
 }
+
+/* ===== Hero Three.js Canvas ===== */
+.hero-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* ===== Lab Teaser ===== */
+.lab-teaser { background: var(--bg-primary); }
+
+.lab-teaser-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.lab-teaser-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    transition: all var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.lab-teaser-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.lab-teaser-icon {
+    width: 52px;
+    height: 52px;
+    background: rgba(0, 229, 255, 0.08);
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    color: var(--accent);
+    margin-bottom: 20px;
+}
+
+.lab-teaser-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+    color: var(--text-primary);
+}
+
+.lab-teaser-card p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.lab-teaser-link {
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: gap var(--transition);
+}
+
+.lab-teaser-card:hover .lab-teaser-link {
+    gap: 12px;
+}
+
+/* ===== Contact CTA ===== */
+.contact-cta {
+    background: var(--bg-secondary);
+    text-align: center;
+}
+
+.contact-cta .btn {
+    margin-top: 8px;
+}
