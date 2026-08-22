@@ -5,6 +5,7 @@ const ARTWORKS = [
         category: 'projection',
         year: '2024',
         thumbnail: 'images/artworks/syntetika-tugu-malang.jpg',
+        video: 'https://www.youtube.com/watch?v=Pv8T5Wl8fRw',
         description: 'Proyek kolaborasi imersif bersama Erfansyah Anandata dan tim Holution, mengubah Hotel Tugu Malang menjadi "kulit yang hidup" melalui real-time video mapping, instalasi laser, dan pendaran cahaya yang merespons arsitektur kolonial hotel.'
     },
     // Ganti contoh di bawah ini dengan karya asli.
@@ -118,6 +119,7 @@ function renderArtworks(filter = 'all') {
                     </div>
                     <h3>${art.title}</h3>
                     <p>${art.description || ''}</p>
+                    ${art.video ? `<a href="${art.video}" target="_blank" rel="noopener" class="artwork-video"><i class="fab fa-youtube"></i> Tonton video</a>` : ''}
                 </div>
             </article>
         `;
@@ -139,6 +141,16 @@ function openLightbox(art) {
     document.getElementById('lightbox-desc').textContent = art.description || '';
     document.getElementById('lightbox-category').textContent = CATEGORY_LABELS[art.category] || art.category;
     document.getElementById('lightbox-year').textContent = art.year;
+
+    const videoBtn = document.getElementById('lightbox-video');
+    if (videoBtn) {
+        if (art.video) {
+            videoBtn.href = art.video;
+            videoBtn.style.display = 'inline-flex';
+        } else {
+            videoBtn.style.display = 'none';
+        }
+    }
 
     if (art.thumbnail) {
         media.innerHTML = `<img src="${art.thumbnail}" alt="${art.title}">`;

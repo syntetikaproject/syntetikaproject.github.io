@@ -112,9 +112,24 @@
 }
 
 .artwork-info p {
-    font-size: 0.85rem;
     color: var(--text-secondary);
+    font-size: 0.85rem;
     line-height: 1.5;
+}
+
+.artwork-video {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: 500;
+    margin-top: 10px;
+    transition: gap var(--transition);
+}
+
+.artwork-video:hover {
+    gap: 10px;
 }
 
 /* ===== Lightbox ===== */
@@ -217,7 +232,12 @@
     margin-bottom: 16px;
 }
 
+#lightbox-video {
+    margin-bottom: 16px;
+}
+
 .lightbox-year {
+    display: block;
     font-family: var(--font-mono);
     font-size: 0.85rem;
     color: var(--text-secondary);
