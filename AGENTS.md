@@ -51,7 +51,7 @@ editor/           → Shader Editor app
 - Include `aria-label` on social icon links.
 
 ### Contact Form
-- Form action must point to a Formspree endpoint.
+- Form action points to a FormSubmit endpoint that sends email to `Danartriyudistira@gmail.com`.
 - Do not intercept the form with JavaScript unless the endpoint is missing or explicitly requested.
 
 ## Common Tasks

@@ -52,10 +52,16 @@ Create a new GitHub Issue in this repository with the label `blog`. The blog fee
 
 ## Contact Form
 
-The contact form uses [Formspree](https://formspree.io). Replace `YOUR_FORM_ID` in `contact.html` with your actual form endpoint:
+The contact form uses [FormSubmit](https://formsubmit.co) to send messages directly to:
+
+```
+Danartriyudistira@gmail.com
+```
+
+No backend or signup is required. The form action is already configured in `contact.html`:
 
 ```html
-<form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+<form action="https://formsubmit.co/Danartriyudistira@gmail.com" method="POST">
 ```
 
 ## License

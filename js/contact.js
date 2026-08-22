@@ -3,62 +3,96 @@ document.addEventListener('DOMContentLoaded', () => {
     const status = document.getElementById('form-status');
     if (!form || !status) return;
 
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const btn = form.querySelector('button[type="submit"]');
-        const originalHTML = btn.innerHTML;
+    // Show success message after FormSubmit redirects back.
+    if (window.location.search.includes('terkirim=1')) {
+        status.innerHTML = `
+            <div class="form-alert form-alert--success">
+                <i class="fas fa-check-circle"></i>
+                Pesan berhasil dikirim. Terima kasih!
+            </div>
+        `;
+        // Clean URL without reloading.
+        if (window.history.replaceState) {
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+    }
 
-        btn.disabled = true;
-        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim...';
-        status.innerHTML = '';
-
+    form.addEventListener('submit', (e) => {
         const action = form.getAttribute('action');
-        if (action.includes('YOUR_FORM_ID')) {
+
+        // FormSubmit works via normal form submission + redirect.
+        if (action && action.includes('formsubmit.co')) {
+            const btn = form.querySelector('button[type="submit"]');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim...';
             status.innerHTML = `
-                <div class="form-alert form-alert--error">
-                    <i class="fas fa-exclamation-triangle"></i>
-                    Formspree endpoint belum diatur. Ganti <code>YOUR_FORM_ID</code> di <code>contact.html</code>.
+                <div class="form-alert form-alert--success">
+                    <i class="fas fa-paper-plane"></i>
+                    Mengalihkan ke halaman pengiriman...
                 </div>
             `;
-            btn.disabled = false;
-            btn.innerHTML = originalHTML;
             return;
         }
 
-        try {
-            const response = await fetch(action, {
-                method: 'POST',
-                body: new FormData(form),
-                headers: { Accept: 'application/json' }
-            });
+        // Fallback for Formspree or other fetch-based endpoints.
+        e.preventDefault();
+        submitViaFetch(form, status);
+    });
+});
 
-            if (response.ok) {
-                status.innerHTML = `
-                    <div class="form-alert form-alert--success">
-                        <i class="fas fa-check-circle"></i>
-                        Pesan berhasil dikirim. Terima kasih!
-                    </div>
-                `;
-                form.reset();
-            } else {
-                const data = await response.json().catch(() => ({}));
-                status.innerHTML = `
-                    <div class="form-alert form-alert--error">
-                        <i class="fas fa-exclamation-triangle"></i>
-                        Gagal mengirim: ${data.error || 'Silakan coba lagi.'}
-                    </div>
-                `;
-            }
-        } catch (err) {
+async function submitViaFetch(form, status) {
+    const btn = form.querySelector('button[type="submit"]');
+    const originalHTML = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim...';
+    status.innerHTML = '';
+
+    const action = form.getAttribute('action');
+    if (!action || action.includes('YOUR_FORM_ID')) {
+        status.innerHTML = `
+            <div class="form-alert form-alert--error">
+                <i class="fas fa-exclamation-triangle"></i>
+                Endpoint form belum diatur. Periksa pengaturan di contact.html.
+            </div>
+        `;
+        btn.disabled = false;
+        btn.innerHTML = originalHTML;
+        return;
+    }
+
+    try {
+        const response = await fetch(action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { Accept: 'application/json' }
+        });
+
+        if (response.ok) {
+            status.innerHTML = `
+                <div class="form-alert form-alert--success">
+                    <i class="fas fa-check-circle"></i>
+                    Pesan berhasil dikirim. Terima kasih!
+                </div>
+            `;
+            form.reset();
+        } else {
+            const data = await response.json().catch(() => ({}));
             status.innerHTML = `
                 <div class="form-alert form-alert--error">
                     <i class="fas fa-exclamation-triangle"></i>
-                    Terjadi kesalahan jaringan. Silakan coba lagi.
+                    Gagal mengirim: ${data.error || 'Silakan coba lagi.'}
                 </div>
             `;
-        } finally {
-            btn.disabled = false;
-            btn.innerHTML = originalHTML;
         }
-    });
-});
+    } catch (err) {
+        status.innerHTML = `
+            <div class="form-alert form-alert--error">
+                <i class="fas fa-exclamation-triangle"></i>
+                Terjadi kesalahan jaringan. Silakan coba lagi.
+            </div>
+        `;
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHTML;
+    }
+}
