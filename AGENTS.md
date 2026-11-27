@@ -1,76 +1,78 @@
-# AGENTS.md — Syntetika Project
+# AGENTS.md — Syntetika Engine Website
 
 Guidelines for AI agents working on this repository.
 
 ## Project Overview
 
-- Static website hosted on **GitHub Pages**.
-- Built with vanilla **HTML / CSS / JavaScript**.
-- Uses **Three.js** for the hero background on the homepage.
-- Blog is powered by **GitHub Issues** with the label `blog`.
-- Contact form uses **Formspree**.
+- Static **single-page** website hosted on **GitHub Pages**.
+- Built with vanilla **HTML / CSS / JavaScript** — no build step.
+- The site is the landing page for **Syntetika Engine**, the audio-visual application at
+  `https://github.com/danartriyudistira/syntetika-engine`.
+- The visual identity is electric green (`#8cff32`) on near-black (`#050705`).
+- The former portfolio pages (artwork, lab, contact, blog) are archived as redirect stubs to `/`.
 
 ## Site Structure
 
 ```
-index.html        → Beranda / Profil
-artwork.html      → Portofolio karya
-projects.html     → Syntetika Engine landing page
-lab.html          → Eksperimen & catatan proses
-contact.html      → Form kontak
-blog/             → Blog
-editor/           → Shader Editor app
+index.html          → Syntetika Engine landing page (the whole site)
+404.html            → 404 page
+projects.html       → redirect stub to /
+artwork.html        → redirect stub to /
+lab.html            → redirect stub to /
+contact.html        → redirect stub to /
+blog/index.html     → redirect stub to /
+blog/post.html      → redirect stub to /
+editor/             → Syntetika Shader Editor app (unlinked, separate app)
+css/engine.css      → page styles
+js/engine.js        → section nav, reveal animations
+js/engine-visual.js → generative Canvas 2D visuals
+images/engine/      → screenshot + favicon
 ```
 
 ## Conventions
 
 ### Language
-- Website content is in **Indonesian**.
+- The landing page copy is in **English** (`<main lang="en">`).
+- Site chrome and legal notes may be in Indonesian.
 - Code, comments, and commit messages may use English.
 
 ### Styling
-- Use `css/style.css` for shared components.
-- Add page-specific styles in separate files: `css/artwork.css`, `css/lab.css`, `css/contact.css`, `css/engine.css`, etc.
-- CSS variables are defined in `:root` in `css/style.css`.
-- Accent colors: cyan (`#00e5ff`) and purple (`#7c4dff`).
-- Dark theme; avoid introducing light-mode-only styles without explicit request.
+- `css/engine.css` is the primary stylesheet; it is scoped to `html.engine-page`.
+- `css/style.css` only supplies the reset, skip link, focus styles, and back-to-top.
+- Palette variables live in `html.engine-page` (`--e-*`).
+- Dark theme only.
 
 ### Navigation
-- Keep the 5-item flat navigation consistent on every page:
-  `Beranda | Karya | Proyek | Lab | Kontak`.
-- Use `.active` class on the current page link.
-- The logo includes a dot span: `Syntetika<span class="dot">.</span>`.
+- The in-page product nav is `ENGINE | FEATURES | PERFORMANCE | DOWNLOAD` in `.eng-subnav`.
+- Keep the active indicator and the sticky offset in sync if the nav height changes.
+- Do not add links back to the archived portfolio pages unless explicitly requested.
 
-### Assets
-- Artwork thumbnails go in `images/artworks/`.
-- Downloadable PDF profile goes in `assets/`.
-- Shader editor assets live in `editor/assets/` and `editor/shadereditor/`.
+### Generative visuals
+- Both canvases are Canvas 2D, no libraries.
+- Pause rendering when off-screen; draw a static frame when `prefers-reduced-motion` is set.
+- Adapt particle/line counts for narrow screens.
 
 ### External Links
 - Use `target="_blank" rel="noopener"` for external links.
-- Include `aria-label` on social icon links.
-
-### Contact Form
-- Form action points to a FormSubmit endpoint that sends email to `Danartriyudistira@gmail.com`.
-- Do not intercept the form with JavaScript unless the endpoint is missing or explicitly requested.
+- Download buttons point to verified `syntetika-engine` release assets.
 
 ## Common Tasks
 
-### Add a new artwork
-Edit `js/artwork.js` and add an object to `ARTWORKS`.
+### Update the landing page
+Edit `index.html`, `css/engine.css`, `js/engine.js`, and `js/engine-visual.js`.
+Download links and version numbers live in `index.html`.
 
-### Add a blog post
-Create a GitHub Issue with the label `blog`.
+### Update the screenshot
+Replace `images/engine/syntetika-engine.png` and keep the `width`/`height` attributes in sync.
 
-### Update the Syntetika Engine page
-Edit `projects.html`, `css/engine.css`, `js/engine.js`, and `js/engine-visual.js`.
-Download links point to the `syntetika-engine` GitHub Releases assets.
-Update `images/engine/syntetika-engine.png` when the app UI changes.
+### Restore an archived page
+The previous pages still exist in Git history before the "single-page" commit.
+Use `git log -- <file>` and `git show <commit>:<file>` to recover the content.
 
 ### Deploy
-Push to `main` branch on GitHub Pages.
+Push to `main`; GitHub Pages builds automatically.
 
 ## Notes
 
 - Do not rename `editor/` subfolders without also updating relative paths in `editor/index.html`.
-- Keep the Three.js background performant; reduce particle count on mobile.
+- Keep the site deployable as plain static files; no backend or build system.

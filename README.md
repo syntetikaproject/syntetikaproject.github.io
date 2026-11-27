@@ -1,79 +1,49 @@
 # syntetikaproject.github.io
 
-Personal portfolio website of Danar Triyudistira — audio-visual artist & creative technologist.
+Single-page landing website for **Syntetika Engine** — a live audio-visual workspace for
+Windows and macOS.
 
-This site is hosted with **GitHub Pages**. Push to the `main` branch to deploy.
+Live: https://syntetikaproject.github.io/
+
+The site is static HTML/CSS/JavaScript, hosted on GitHub Pages. There is no build step.
 
 ## Structure
 
 ```
-syntetikaproject.github.io/
-├── index.html          # Beranda / Profil
-├── artwork.html        # Portofolio karya audio-visual
-├── projects.html       # Syntetika Engine landing page
-├── lab.html            # Eksperimen, shader editor, catatan proses
-├── contact.html        # Form kontak & informasi
-├── blog/               # Blog berbasis GitHub Issues
-│   ├── index.html
-│   └── post.html
-├── editor/             # Syntetika Shader Editor
-├── css/                # Stylesheets (engine.css untuk halaman Engine)
-├── js/                 # JavaScript (engine.js, engine-visual.js)
-├── images/             # Images, artwork thumbnails, images/engine/
-├── assets/             # Downloadable files (CV/profile PDF)
-├── robots.txt
-└── sitemap.xml
+index.html          # Syntetika Engine landing page (hero, showcase, features,
+                    # performance, download, footer)
+404.html            # 404 page
+projects.html       # redirect stub to /
+artwork.html        # redirect stub to /
+lab.html            # redirect stub to /
+contact.html        # redirect stub to /
+blog/               # redirect stubs to /
+editor/             # Syntetika Shader Editor app (separate, unlinked)
+css/engine.css      # landing page styles (scoped to html.engine-page)
+css/style.css       # reset, skip link, focus styles, back-to-top
+js/engine.js        # section nav, active state, reveal animations
+js/engine-visual.js # generative Canvas 2D visuals (no libraries)
+images/engine/      # app screenshot + favicon
+robots.txt
+sitemap.xml
 ```
 
-## Navigation
+## Run locally
 
-```
-Beranda | Karya | Proyek | Lab | Kontak
-```
+No build step is required. Serve the folder with any static server, for example:
 
-## How to Add Artwork
-
-1. Drop artwork thumbnail into `images/artworks/`.
-2. Open `js/artwork.js`.
-3. Add an entry to the `ARTWORKS` array:
-
-```js
-{
-    id: 1,
-    title: 'Judul Karya',
-    category: 'generative', // projection | generative | performance | installation
-    year: '2025',
-    thumbnail: 'images/artworks/nama-file.jpg',
-    description: 'Deskripsi singkat karya.'
-}
+```bash
+python -m http.server 8000
 ```
 
-## How to Write a Blog Post
+Then open `http://localhost:8000/`.
 
-Create a new GitHub Issue in this repository with the label `blog`. The blog feed will automatically pull it.
-
-## Syntetika Engine Page (`projects.html`)
-
-`projects.html` is the product landing page for
-[Syntetika Engine](https://github.com/danartriyudistira/syntetika-engine), a separate
-audio-visual application. The page is part of this static site and does not modify the app.
-
-Files:
-
-```
-projects.html              # Landing page markup
-css/engine.css             # Scoped styles (html.engine-page)
-js/engine.js               # Section nav, reveal animations
-js/engine-visual.js        # Generative Canvas 2D visuals (no libraries)
-images/engine/             # Screenshot + favicon
-```
-
-### Update the app screenshot
+## Update the screenshot
 
 1. Replace `images/engine/syntetika-engine.png` with a new screenshot (16:9, 1920×1080 is ideal).
-2. Keep the `width`/`height` attributes in `projects.html` in sync with the real image size.
+2. Keep the `width` and `height` attributes in `index.html` in sync with the real image size.
 
-### Update download links
+## Update download links
 
 The buttons point to verified assets of the current release:
 
@@ -83,39 +53,24 @@ https://github.com/danartriyudistira/syntetika-engine/releases/download/v1.0.0/S
 ```
 
 When a new version ships, update the tag (`v1.0.0`), file names, sizes, version text, and
-release-notes links in `projects.html`. Do not invent asset URLs — check the release page first:
+release-notes links in `index.html`. Never invent asset URLs — check the release page first:
 
 https://github.com/danartriyudistira/syntetika-engine/releases
 
-### Typography and palette
+## Generative visuals
 
-The Engine page loads Space Grotesk, Inter, and IBM Plex Mono from Google Fonts and uses its own
-electric-green palette scoped to `html.engine-page`. The rest of the site keeps the cyan/purple theme.
+The hero and performance sections use Canvas 2D (no Three.js or other libraries):
 
-## Contact Form
+- `js/engine-visual.js` renders a waveform terrain and a flow field.
+- Rendering pauses when a canvas is off-screen.
+- `prefers-reduced-motion` gets a static frame instead of animation.
 
-The contact form uses [FormSubmit](https://formsubmit.co) to send messages directly to:
+## Archived pages
 
-```
-Danartriyudistira@gmail.com
-```
-
-No backend or signup is required. The form action is already configured in `contact.html`:
-
-```html
-<form action="https://formsubmit.co/Danartriyudistira@gmail.com" method="POST">
-```
+The previous portfolio pages (artwork, lab, contact, blog) now redirect to `/`. Their full
+content is preserved in Git history; use `git log -- <file>` and `git show <commit>:<file>` to
+recover a page if needed.
 
 ## License
 
 GPL-3.0 — see [LICENSE](LICENSE).
-
-## Local Preview
-
-No build step is required. Serve the folder with any static server, for example:
-
-```bash
-python -m http.server 8000
-```
-
-Then open `http://localhost:8000/`.

@@ -24,7 +24,7 @@ html.engine-page {
     --e-mono: 'IBM Plex Mono', 'Consolas', 'Courier New', monospace;
     --e-max: 1400px;
     --e-pad: clamp(20px, 4.4vw, 64px);
-    --e-nav-h: 70px;
+    --e-nav-h: 0px;
     --e-subnav-h: 56px;
 
     scroll-padding-top: calc(var(--e-nav-h) + var(--e-subnav-h) + 12px);

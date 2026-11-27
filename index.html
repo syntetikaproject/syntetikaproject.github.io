@@ -1,171 +1,395 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="engine-page">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Syntetika — Danartri | Audio-Visual Artist &amp; Creative Technologist</title>
-    <meta name="description" content="Syntetika oleh Danartri — eksplorasi visual, suara, teknologi, dan ruang melalui tools eksperimental dan pengalaman multimedia.">
+    <title>Syntetika Engine — Audio and visuals, on the same beat.</title>
+    <meta name="description" content="Syntetika Engine adalah live audio-visual workspace untuk Windows dan macOS. Launch satu clip, audio dan visual berjalan pada beat yang sama.">
     <link rel="canonical" href="https://syntetikaproject.github.io/">
-    <meta property="og:site_name" content="Syntetika Project">
+    <meta property="og:site_name" content="Syntetika Engine">
     <meta property="og:locale" content="id_ID">
-    <meta property="og:title" content="Syntetika — Danartri | Audio-Visual Artist &amp; Creative Technologist">
-    <meta property="og:description" content="Eksplorasi visual, suara, teknologi, dan ruang melalui tools eksperimental dan pengalaman multimedia.">
+    <meta property="og:title" content="Syntetika Engine — Audio and visuals, on the same beat.">
+    <meta property="og:description" content="A live audio-visual workspace. Launch a clip. Trigger sound and picture in sync. Windows x64 and macOS Apple Silicon.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://syntetikaproject.github.io/">
-    <meta property="og:image" content="https://syntetikaproject.github.io/images/performance.jpg">
+    <meta property="og:image" content="https://syntetikaproject.github.io/images/engine/syntetika-engine.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Syntetika — Danartri">
-    <meta name="twitter:description" content="Audio-visual artist &amp; creative technologist.">
-    <meta name="twitter:image" content="https://syntetikaproject.github.io/images/performance.jpg">
-    <meta name="theme-color" content="#060606">
-    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <meta name="twitter:title" content="Syntetika Engine">
+    <meta name="twitter:description" content="Audio and visuals, on the same beat. A live audio-visual workspace.">
+    <meta name="twitter:image" content="https://syntetikaproject.github.io/images/engine/syntetika-engine.png">
+    <meta name="theme-color" content="#050705">
+    <link rel="icon" type="image/svg+xml" href="images/engine/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
     <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/engine.css">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Danartri",
-        "alternateName": "Syntetika",
-        "url": "https://syntetikaproject.github.io/",
-        "image": "https://syntetikaproject.github.io/images/performance.jpg",
-        "jobTitle": "Audio-Visual Artist & Creative Technologist",
-        "sameAs": [
-            "https://github.com/danartriyudistira",
-            "https://instagram.com/synt.etika",
-            "https://www.youtube.com/@syntetikaproject"
-        ]
+        "@type": "SoftwareApplication",
+        "name": "Syntetika Engine",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Windows 10, Windows 11, macOS 12+",
+        "softwareVersion": "1.0.0",
+        "description": "A live audio-visual workspace: launch a clip and trigger sound and picture in sync.",
+        "url": "https://github.com/danartriyudistira/syntetika-engine",
+        "downloadUrl": "https://github.com/danartriyudistira/syntetika-engine/releases/latest",
+        "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+        "author": {
+            "@type": "Person",
+            "name": "Danartri"
+        }
     }
     </script>
 </head>
-<body>
+<body class="engine-body">
     <a href="#main" class="skip-link">Lewati ke konten</a>
 
-    <nav class="navbar" aria-label="Navigasi utama">
-        <div class="nav-container">
-            <a href="index.html" class="nav-logo">Syntetika<span class="dot">.</span></a>
-            <ul class="nav-menu" id="primary-menu">
-                <li><a href="index.html" class="active" aria-current="page">Beranda</a></li>
-                <li><a href="artwork.html">Karya</a></li>
-                <li><a href="projects.html">Proyek</a></li>
-                <li><a href="lab.html">Lab</a></li>
-                <li><a href="contact.html">Kontak</a></li>
+    <nav class="eng-subnav" id="eng-subnav" aria-label="Navigasi halaman produk">
+        <div class="eng-subnav-inner">
+            <a href="#engine" class="eng-subnav-brand">
+                <span class="eng-brand-mark" aria-hidden="true"><i></i><i></i></span>
+                SYNTETIKA ENGINE
+            </a>
+            <ul class="eng-subnav-links">
+                <li><a href="#engine">Engine</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#performance">Performance</a></li>
+                <li><a href="#download">Download</a></li>
             </ul>
-            <button class="nav-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="primary-menu">
-                <i class="fas fa-bars" aria-hidden="true"></i>
-            </button>
+            <a href="#download" class="eng-btn eng-btn--solid eng-btn--sm">
+                Download
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M2 6h8M6 2l4 4-4 4"/>
+                </svg>
+            </a>
         </div>
     </nav>
 
-    <main id="main">
-        <section id="home" class="hero">
-            <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
-            <div class="hero-bg" aria-hidden="true"></div>
-            <div class="hero-content">
-                <p class="hero-label">DANARTRI</p>
-                <h1 class="hero-name">Syntetika</h1>
-                <p class="hero-subtitle">Audio-Visual Artist &amp; Creative Technologist</p>
-                <p class="hero-tagline"><span id="typed-text"></span><span class="cursor" aria-hidden="true">|</span></p>
-                <p class="hero-desc">
-                    Eksplorasi di persimpangan visual, suara, teknologi, dan ruang melalui
-                    tools eksperimental, sistem generatif, dan pengalaman multimedia.
-                </p>
-                <div class="hero-buttons">
-                    <a href="artwork.html" class="btn btn-primary">Lihat Karya</a>
-                    <a href="contact.html" class="btn btn-outline">Hubungi Saya</a>
+    <main id="main" lang="en">
+        <!-- 01 — HERO -->
+        <section class="eng-hero" id="engine">
+            <canvas class="eng-hero-canvas" id="engine-hero-canvas" aria-hidden="true"></canvas>
+            <div class="eng-hero-grid" aria-hidden="true"></div>
+
+            <div class="eng-hero-inner">
+                <div class="eng-hero-meta">
+                    <span>01 / Live audiovisual workspace</span>
+                    <span>Windows x64 · macOS Apple Silicon</span>
                 </div>
-                <div class="hero-socials">
-                    <a href="https://github.com/danartriyudistira" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
-                    <a href="https://instagram.com/synt.etika" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
-                    <a href="https://www.youtube.com/@syntetikaproject" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+
+                <h1>AUDIO AND<br>VISUALS,<br><em>ON THE SAME BEAT.</em></h1>
+
+                <div class="eng-hero-bottom">
+                    <p class="eng-hero-desc">
+                        <strong>A live audio-visual workspace.</strong>
+                        Launch a clip. Trigger sound and picture in sync.
+                    </p>
+                    <div class="eng-hero-actions">
+                        <a href="#download" class="eng-btn eng-btn--solid">
+                            Download Engine
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <path d="M7 1v9M3.5 6.5 7 10l3.5-3.5M2 12h10"/>
+                            </svg>
+                        </a>
+                        <a href="#showcase" class="eng-btn eng-btn--ghost">
+                            Explore the Engine
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <span class="eng-hero-corner" aria-hidden="true">SIGNAL / 1.0.0</span>
+        </section>
+
+        <!-- 02 — PRODUCT SHOWCASE -->
+        <section class="eng-section eng-showcase" id="showcase">
+            <div class="eng-container">
+                <div class="eng-head" data-reveal>
+                    <div>
+                        <span class="eng-eyebrow">02 / Product</span>
+                        <h2>ONE CLIP.<br><em>TWO DIMENSIONS.</em></h2>
+                    </div>
+                    <div class="eng-head-copy">
+                        <p>Audio and visual performance, connected in one synchronized workspace.</p>
+                        <p>Nota's Session view on the left. Nota's clip grid drives an openVJ visual on the right. Same transport, same beat.</p>
+                    </div>
+                </div>
+
+                <figure class="eng-app" data-reveal>
+                    <span class="eng-app-corner eng-app-corner--tl" aria-hidden="true"></span>
+                    <span class="eng-app-corner eng-app-corner--tr" aria-hidden="true"></span>
+                    <span class="eng-app-corner eng-app-corner--bl" aria-hidden="true"></span>
+                    <span class="eng-app-corner eng-app-corner--br" aria-hidden="true"></span>
+
+                    <div class="eng-app-bar">
+                        <span class="eng-dot" aria-hidden="true"></span>
+                        <span>syntetika-visual</span>
+                        <span class="eng-app-bar-right">Session + OpenVJ</span>
+                    </div>
+
+                    <img
+                        class="eng-app-img"
+                        src="images/engine/syntetika-engine.png"
+                        width="1920"
+                        height="1080"
+                        alt="Syntetika Engine 1.0.0: Session grid dengan clip audio dan MIDI, tab OpenVJ, serta jendela Syntetika Visual Output yang menampilkan visual kaleidoskop monokrom."
+                        loading="lazy"
+                        decoding="async">
+
+                    <figcaption class="eng-app-caption">
+                        <span>FIG. 01 — Session view, OpenVJ tab and the always-on-top visual output.</span>
+                        <span>1.0.0 / STABLE BUILD</span>
+                    </figcaption>
+                </figure>
+
+                <div class="eng-specs">
+                    <div class="eng-spec" data-reveal>
+                        <strong>PLL</strong>
+                        <span>Beat-accurate launch scheduling</span>
+                    </div>
+                    <div class="eng-spec" data-reveal>
+                        <strong>±200 ms</strong>
+                        <span>A/V offset calibration</span>
+                    </div>
+                    <div class="eng-spec" data-reveal>
+                        <strong>1 file</strong>
+                        <span>.syntetika project bundle</span>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section id="about" class="about">
-            <div class="container">
-                <h2 class="section-title">Tentang</h2>
-                <div class="about-content">
-                    <div class="about-text">
-                        <p>
-                            Melalui <strong>Syntetika</strong>, saya mengeksplorasi teknologi sebagai medium kreatif
-                            dengan menggabungkan visual interaktif, synthesizer, real-time media, spatial experience,
-                            dan instalasi multimedia.
-                        </p>
-                        <p>
-                            Praktik saya berfokus pada pengembangan sistem dan pengalaman yang responsif terhadap
-                            ruang serta audiens — mulai dari audiovisual performance, video mapping, projection art,
-                            interactive installation, generative visual system, hingga creative technology development.
-                        </p>
-                        <div class="about-practices">
-                            <span>Audiovisual Performance</span>
-                            <span>Video Mapping</span>
-                            <span>Generative Visual</span>
-                            <span>Interactive Installation</span>
-                            <span>Creative Coding</span>
+        <!-- 03 — CORE FEATURES -->
+        <section class="eng-section eng-features" id="features">
+            <div class="eng-container">
+                <div class="eng-head" data-reveal>
+                    <div>
+                        <span class="eng-eyebrow">03 / Core</span>
+                        <h2>THREE THINGS,<br><em>IN SYNC.</em></h2>
+                    </div>
+                    <div class="eng-head-copy">
+                        <p>One session clock. One performance surface. Every launch is scheduled, not triggered by hand.</p>
+                    </div>
+                </div>
+
+                <div class="eng-feature-grid">
+                    <article class="eng-feature" data-reveal>
+                        <div class="eng-feature-top">
+                            <span class="eng-feature-icon" aria-hidden="true">
+                                <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M3 24h6l3.5-11 5 24 4.5-17 3.5 9h12"/>
+                                    <circle cx="36" cy="9" r="3" fill="currentColor" stroke="none"/>
+                                </svg>
+                            </span>
+                            <span class="eng-feature-num">01</span>
                         </div>
-                    </div>
-                    <div class="about-image">
-                        <img src="images/performance.jpg" width="1280" height="960" alt="Syntetika tampil dalam sebuah performance audio-visual" loading="lazy" decoding="async">
-                    </div>
+                        <h3>Beat-Synced Visuals</h3>
+                        <p>Launch audio and visual clips together on the same musical beat. The visual engine follows the DAW clock, not a separate timer.</p>
+                        <ul class="eng-feature-list">
+                            <li>Absolute-beat launch scheduling</li>
+                            <li>One visual layer per playable track</li>
+                        </ul>
+                    </article>
+
+                    <article class="eng-feature" data-reveal>
+                        <div class="eng-feature-top">
+                            <span class="eng-feature-icon" aria-hidden="true">
+                                <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <circle cx="22" cy="21" r="13"/>
+                                    <circle cx="16" cy="16" r="1.7" fill="currentColor" stroke="none"/>
+                                    <circle cx="28" cy="16" r="1.7" fill="currentColor" stroke="none"/>
+                                    <circle cx="13.5" cy="24" r="1.7" fill="currentColor" stroke="none"/>
+                                    <circle cx="30.5" cy="24" r="1.7" fill="currentColor" stroke="none"/>
+                                    <circle cx="22" cy="28" r="1.7" fill="currentColor" stroke="none"/>
+                                    <path d="M22 34v7"/>
+                                </svg>
+                            </span>
+                            <span class="eng-feature-num">02</span>
+                        </div>
+                        <h3>MIDI &amp; Session Workflow</h3>
+                        <p>Control instruments, MIDI routing, and audiovisual clips in a live session. Route hardware or virtual synths from Arrangement and Session clips alike.</p>
+                        <ul class="eng-feature-list">
+                            <li>MIDI out, CC, pitch bend, channel pressure</li>
+                            <li>Timestamped send and per-track trim</li>
+                        </ul>
+                    </article>
+
+                    <article class="eng-feature" data-reveal>
+                        <div class="eng-feature-top">
+                            <span class="eng-feature-icon" aria-hidden="true">
+                                <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M8 14 22 4l14 10v16L22 40 8 30V14Z"/>
+                                    <path d="M15 18.5 22 13l7 5.5v7L22 31l-7-5.5v-7Z"/>
+                                    <circle cx="22" cy="22" r="2" fill="currentColor" stroke="none"/>
+                                </svg>
+                            </span>
+                            <span class="eng-feature-num">03</span>
+                        </div>
+                        <h3>Generative Visual Engine</h3>
+                        <p>Work with generators, ISF shaders, images, videos, cameras, and audio-reactive visuals. Media travels inside the project file.</p>
+                        <ul class="eng-feature-list">
+                            <li>Generators, ISF, video, camera input</li>
+                            <li>Syphon on macOS, Spout on Windows</li>
+                        </ul>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <section id="lab" class="lab-teaser">
-            <div class="container">
-                <h2 class="section-title">Dari Lab</h2>
-                <p class="section-subtitle">Eksperimen, tools, dan catatan proses.</p>
-                <div class="lab-teaser-grid">
-                    <a href="editor/" class="lab-teaser-card">
-                        <div class="lab-teaser-icon"><i class="fas fa-code" aria-hidden="true"></i></div>
-                        <h3>Shader Editor</h3>
-                        <p>Edit shader real-time langsung di browser untuk eksperimen visual.</p>
-                        <span class="lab-teaser-link">Buka Editor <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                    </a>
-                    <a href="blog/" class="lab-teaser-card">
-                        <div class="lab-teaser-icon"><i class="fas fa-book-open" aria-hidden="true"></i></div>
-                        <h3>Catatan Proses</h3>
-                        <p>Tulisan tentang eksperimen, kegagalan, temuan, dan behind the scenes.</p>
-                        <span class="lab-teaser-link">Baca Blog <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                    </a>
-                    <a href="lab.html" class="lab-teaser-card">
-                        <div class="lab-teaser-icon"><i class="fas fa-flask" aria-hidden="true"></i></div>
-                        <h3>Eksperimen</h3>
-                        <p>Kumpulan uji coba visual, audio, dan interaksi yang sedang berjalan.</p>
-                        <span class="lab-teaser-link">Jelajahi Lab <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                    </a>
+        <!-- 04 — VISUAL EXPERIENCE -->
+        <section class="eng-experience" id="performance">
+            <canvas class="eng-flow-canvas" id="engine-flow-canvas" aria-hidden="true"></canvas>
+
+            <div class="eng-container eng-experience-inner">
+                <span class="eng-eyebrow">04 / Performance</span>
+                <h2>FROM SESSION<br><em>TO SPACE.</em></h2>
+                <p>From creative experimentation to live performance, projection mapping, and immersive audiovisual experiences.</p>
+
+                <div class="eng-tags">
+                    <span>Live A/V</span>
+                    <span>VJ performance</span>
+                    <span>Projection mapping</span>
+                    <span>Immersive installation</span>
                 </div>
+
+                <p class="eng-experience-note">Projection mapping is one output mode — the same engine also drives studio experiments and club sets.</p>
             </div>
         </section>
 
-        <section id="contact-cta" class="contact-cta">
-            <div class="container">
-                <h2 class="section-title">Mari Berkolaborasi</h2>
-                <p class="section-subtitle">Tertarik dengan karya atau punya ide bersama?</p>
-                <a href="contact.html" class="btn btn-primary">Hubungi Saya</a>
+        <!-- 05 — DOWNLOAD -->
+        <section class="eng-section eng-download" id="download">
+            <div class="eng-container">
+                <div class="eng-head" data-reveal>
+                    <div>
+                        <span class="eng-eyebrow">05 / Download</span>
+                        <h2>START<br><em>CREATING.</em></h2>
+                    </div>
+                    <div class="eng-head-copy">
+                        <p>Explore a different way to work with audio and visuals. Version 1.0.0 is the first stable release for Windows x64 and macOS Apple Silicon.</p>
+                    </div>
+                </div>
+
+                <div class="eng-platforms">
+                    <article class="eng-platform" data-reveal>
+                        <div class="eng-platform-head">
+                            <span class="eng-platform-icon" aria-hidden="true">
+                                <svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.4">
+                                    <path d="M6 8h13v12H6zM23 8h13v12H23zM6 22h13v12H6zM23 22h13v12H23z"/>
+                                </svg>
+                            </span>
+                            <div>
+                                <h3>Windows x64</h3>
+                                <p class="eng-platform-sub">Version 1.0.0 — <b>Stable</b></p>
+                            </div>
+                        </div>
+                        <div class="eng-platform-meta">
+                            <span>Windows 10 / 11</span>
+                            <span>110 MB</span>
+                            <span>Self-contained installer</span>
+                        </div>
+                        <a class="eng-btn eng-btn--solid eng-btn--wide"
+                           href="https://github.com/danartriyudistira/syntetika-engine/releases/download/v1.0.0/Syntetika-Engine-Setup-1.0.0-x64.exe"
+                           target="_blank" rel="noopener">
+                            Download for Windows
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <path d="M7 1v9M3.5 6.5 7 10l3.5-3.5M2 12h10"/>
+                            </svg>
+                        </a>
+                        <p class="eng-platform-note">The installer is not code-signed yet. If Windows SmartScreen appears, choose <strong>More info</strong> → <strong>Run anyway</strong>. Installs per user, no admin prompt.</p>
+                    </article>
+
+                    <article class="eng-platform" data-reveal>
+                        <div class="eng-platform-head">
+                            <span class="eng-platform-icon" aria-hidden="true">
+                                <svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.4">
+                                    <circle cx="21" cy="21" r="15"/>
+                                    <path d="M21 6c5 4.5 7.5 9.5 7.5 15S26 31.5 21 36c-5-4.5-7.5-9.5-7.5-15S16 10.5 21 6Z"/>
+                                    <path d="M6.5 21h29"/>
+                                </svg>
+                            </span>
+                            <div>
+                                <h3>macOS Apple Silicon</h3>
+                                <p class="eng-platform-sub">Version 1.0.0 — <b>Stable</b></p>
+                            </div>
+                        </div>
+                        <div class="eng-platform-meta">
+                            <span>macOS 12+</span>
+                            <span>112 MB</span>
+                            <span>arm64 DMG</span>
+                        </div>
+                        <a class="eng-btn eng-btn--solid eng-btn--wide"
+                           href="https://github.com/danartriyudistira/syntetika-engine/releases/download/v1.0.0/Syntetika-Engine-1.0.0-arm64.dmg"
+                           target="_blank" rel="noopener">
+                            Download for macOS
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <path d="M7 1v9M3.5 6.5 7 10l3.5-3.5M2 12h10"/>
+                            </svg>
+                        </a>
+                        <p class="eng-platform-note">This build is ad-hoc signed and not notarized. On another Mac, right-click the app → <strong>Open</strong>, or use System Settings → Privacy &amp; Security → <strong>Open Anyway</strong>.</p>
+                    </article>
+                </div>
+
+                <div class="eng-download-foot" data-reveal>
+                    <div class="eng-download-links">
+                        <a class="eng-link" href="https://github.com/danartriyudistira/syntetika-engine" target="_blank" rel="noopener">
+                            GitHub Repository
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                                <path d="M3 9 9 3M4 3h5v5"/>
+                            </svg>
+                        </a>
+                        <a class="eng-link" href="https://github.com/danartriyudistira/syntetika-engine/tree/main/docs" target="_blank" rel="noopener">
+                            Documentation
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                                <path d="M3 9 9 3M4 3h5v5"/>
+                            </svg>
+                        </a>
+                        <a class="eng-link" href="https://github.com/danartriyudistira/syntetika-engine/releases" target="_blank" rel="noopener">
+                            Release Notes
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                                <path d="M3 9 9 3M4 3h5v5"/>
+                            </svg>
+                        </a>
+                    </div>
+                    <span class="eng-checksum">SHA-256 hashes are listed in the release notes.</span>
+                </div>
             </div>
         </section>
     </main>
 
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-brand">
-                <span class="footer-logo">Syntetika<span class="dot">.</span></span>
-                <p>Project by Danartri — Experimental tools &amp; multimedia experiences.</p>
-                <a href="assets/Danar%20Syntetika%20Profile.pdf" target="_blank" rel="noopener" class="footer-cv">
-                    <i class="fas fa-file-pdf" aria-hidden="true"></i> Download Profil (PDF)
-                </a>
+    <footer class="eng-footer" lang="en">
+        <div class="eng-container">
+            <div class="eng-footer-top">
+                <div>
+                    <div class="eng-footer-wordmark">
+                        Syntetika Engine
+                        <span>// AUDIOVISUAL</span>
+                    </div>
+                    <p class="eng-footer-tagline">An open audiovisual instrument.</p>
+                </div>
+                <div class="eng-footer-nav">
+                    <a href="https://github.com/danartriyudistira/syntetika-engine" target="_blank" rel="noopener">GitHub</a>
+                    <a href="https://github.com/danartriyudistira/syntetika-engine/tree/main/docs" target="_blank" rel="noopener">Documentation</a>
+                    <a href="https://github.com/danartriyudistira/syntetika-engine/releases" target="_blank" rel="noopener">Releases</a>
+                </div>
             </div>
-            <div class="footer-socials">
-                <a href="https://github.com/danartriyudistira" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
-                <a href="https://instagram.com/synt.etika" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
-                <a href="https://www.youtube.com/@syntetikaproject" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+
+            <div class="eng-footer-bottom">
+                <p class="eng-footer-legal">
+                    Integration layer: AGPL-3.0-only. Built on
+                    <a href="https://github.com/nota-daw/nota" target="_blank" rel="noopener">Nota</a>
+                    (AGPL-3.0-only, Egor Khindikaynen) and
+                    <a href="https://github.com/openwave-studio/openvj" target="_blank" rel="noopener">openVJ</a>
+                    (GPL-3.0-or-later, openwave-studio and contributors). Not affiliated with or endorsed by either project.
+                    &ldquo;Nota&rdquo; and &ldquo;openVJ&rdquo; are the marks of their respective owners and are used descriptively.
+                </p>
+                <p class="eng-footer-site">&copy; <span data-current-year>2026</span> Syntetika Engine</p>
             </div>
-            <p class="footer-copy">&copy; 2026 Syntetika Project. Dibuat dengan <i class="fas fa-heart" aria-hidden="true"></i> dan rasa ingin tahu.</p>
         </div>
     </footer>
 
@@ -173,9 +397,8 @@
         <i class="fas fa-arrow-up" aria-hidden="true"></i>
     </a>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-    <script src="js/three-bg.js" defer></script>
     <script src="js/script.js" defer></script>
+    <script src="js/engine.js" defer></script>
+    <script src="js/engine-visual.js" defer></script>
 </body>
 </html>
-
