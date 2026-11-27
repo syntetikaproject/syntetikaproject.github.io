@@ -159,6 +159,20 @@
     flex-shrink: 0;
 }
 
+.contact-form .btn:disabled {
+    opacity: 0.7;
+    cursor: progress;
+}
+
+.form-status:empty { margin-top: 0; }
+
+@media (min-width: 901px) {
+    .contact-info {
+        position: sticky;
+        top: 96px;
+    }
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 900px) {
     .contact-grid {

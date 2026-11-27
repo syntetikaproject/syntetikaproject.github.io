@@ -62,9 +62,57 @@
 }
 
 .artwork-thumb {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
     aspect-ratio: 4 / 3;
     overflow: hidden;
     position: relative;
+    cursor: pointer;
+}
+
+.artwork-thumb::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.55));
+    opacity: 0;
+    transition: opacity var(--transition);
+    pointer-events: none;
+}
+
+.artwork-thumb-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(0, 229, 255, 0.92);
+    color: #000;
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0;
+    transition: opacity var(--transition), transform var(--transition);
+    pointer-events: none;
+}
+
+.artwork-card:hover .artwork-thumb::after,
+.artwork-thumb:focus-visible::after {
+    opacity: 1;
+}
+
+.artwork-card:hover .artwork-thumb-overlay,
+.artwork-thumb:focus-visible .artwork-thumb-overlay {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
 }
 
 .artwork-thumb img {
@@ -75,7 +123,8 @@
     transition: transform var(--transition);
 }
 
-.artwork-card:hover .artwork-thumb img {
+.artwork-card:hover .artwork-thumb img,
+.artwork-thumb:focus-visible img {
     transform: scale(1.05);
 }
 
@@ -111,6 +160,22 @@
     margin-bottom: 6px;
 }
 
+.artwork-title {
+    all: unset;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+    transition: color var(--transition);
+}
+
+.artwork-title:hover { color: var(--accent); }
+
+.artwork-title:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
 .artwork-info p {
     color: var(--text-secondary);
     font-size: 0.85rem;
@@ -139,18 +204,51 @@
     z-index: 2000;
     background: rgba(6, 6, 6, 0.96);
     backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 24px;
     opacity: 0;
     visibility: hidden;
-    transition: all var(--transition);
+    transition: opacity var(--transition), visibility 0s linear 0.3s;
 }
 
 .lightbox.open {
     opacity: 1;
     visibility: visible;
+    transition: opacity var(--transition), visibility 0s linear 0s;
+}
+
+.lightbox-content {
+    max-width: 900px;
+    width: 100%;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transform: translateY(16px) scale(0.98);
+    transition: transform var(--transition);
+}
+
+.lightbox.open .lightbox-content {
+    transform: none;
+}
+
+.lightbox-media {
+    aspect-ratio: 16 / 9;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
 }
 
 .lightbox-close {
@@ -174,30 +272,6 @@
 .lightbox-close:hover {
     border-color: var(--accent);
     color: var(--accent);
-}
-
-.lightbox-content {
-    max-width: 900px;
-    width: 100%;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-}
-
-.lightbox-media {
-    aspect-ratio: 16 / 9;
-    background: var(--bg-secondary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.lightbox-media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
 }
 
 .lightbox-media .artwork-placeholder {
@@ -269,3 +343,4 @@
         font-size: 1.2rem;
     }
 }
+

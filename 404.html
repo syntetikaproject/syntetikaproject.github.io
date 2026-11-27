@@ -5,59 +5,74 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>404 — Halaman Tidak Ditemukan | Syntetika Project</title>
     <meta name="description" content="Halaman yang kamu cari tidak ditemukan.">
+    <meta name="robots" content="noindex">
     <meta name="theme-color" content="#060606">
-    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
+    <link rel="stylesheet" href="/css/style.css">
     <style>
         .error-section { padding: 60px 0 120px; text-align: center; }
         .error-icon { font-size: 4rem; color: var(--accent); opacity: 0.5; margin-bottom: 24px; }
         .error-section h2 { font-size: 1.5rem; margin-bottom: 12px; }
         .error-section p { color: var(--text-secondary); margin-bottom: 28px; }
+        .error-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
     </style>
 </head>
 <body>
-    <nav class="navbar">
+    <a href="#main" class="skip-link">Lewati ke konten</a>
+
+    <nav class="navbar" aria-label="Navigasi utama">
         <div class="nav-container">
-            <a href="index.html" class="nav-logo">Syntetika<span class="dot">.</span></a>
-            <ul class="nav-menu">
-                <li><a href="index.html">Beranda</a></li>
-                <li><a href="artwork.html">Karya</a></li>
-                <li><a href="projects.html">Proyek</a></li>
-                <li><a href="lab.html">Lab</a></li>
-                <li><a href="contact.html">Kontak</a></li>
+            <a href="/index.html" class="nav-logo">Syntetika<span class="dot">.</span></a>
+            <ul class="nav-menu" id="primary-menu">
+                <li><a href="/index.html">Beranda</a></li>
+                <li><a href="/artwork.html">Karya</a></li>
+                <li><a href="/projects.html">Proyek</a></li>
+                <li><a href="/lab.html">Lab</a></li>
+                <li><a href="/contact.html">Kontak</a></li>
             </ul>
-            <button class="nav-toggle" aria-label="Toggle navigation"><i class="fas fa-bars"></i></button>
+            <button class="nav-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="primary-menu">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
         </div>
     </nav>
 
-    <section class="page-header">
-        <div class="container"><h1>404</h1><p>Halaman tidak ditemukan.</p></div>
-    </section>
+    <main id="main">
+        <section class="page-header">
+            <div class="container"><h1>404</h1><p>Halaman tidak ditemukan.</p></div>
+        </section>
 
-    <section class="error-section">
-        <div class="container">
-            <div class="error-icon"><i class="fas fa-ghost"></i></div>
-            <h2>Sepertinya kamu tersesat.</h2>
-            <p>Halaman yang kamu cari tidak ada atau sudah dipindahkan.</p>
-            <a href="index.html" class="btn btn-primary"><i class="fas fa-home"></i> Kembali ke Beranda</a>
-        </div>
-    </section>
+        <section class="error-section">
+            <div class="container">
+                <div class="error-icon"><i class="fas fa-ghost" aria-hidden="true"></i></div>
+                <h2>Sepertinya kamu tersesat.</h2>
+                <p>Halaman yang kamu cari tidak ada atau sudah dipindahkan.</p>
+                <div class="error-actions">
+                    <a href="/index.html" class="btn btn-primary"><i class="fas fa-home" aria-hidden="true"></i> Kembali ke Beranda</a>
+                    <a href="/artwork.html" class="btn btn-outline"><i class="fas fa-images" aria-hidden="true"></i> Lihat Karya</a>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <footer class="footer">
         <div class="container">
             <div class="footer-brand">
-                <span class="footer-logo">Syntetika</span>
-                <p>Project by Danartri — Experimental tools & multimedia experiences.</p>
+                <span class="footer-logo">Syntetika<span class="dot">.</span></span>
+                <p>Project by Danartri — Experimental tools &amp; multimedia experiences.</p>
             </div>
             <div class="footer-socials">
-                <a href="https://github.com/danartriyudistira" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                <a href="https://instagram.com/synt.etika" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://github.com/danartriyudistira" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                <a href="https://instagram.com/synt.etika" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                <a href="https://www.youtube.com/@syntetikaproject" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
             </div>
-            <p class="footer-copy">&copy; 2026 Syntetika Project. Dibuat dengan <i class="fas fa-heart"></i> dan rasa ingin tahu.</p>
+            <p class="footer-copy">&copy; 2026 Syntetika Project. Dibuat dengan <i class="fas fa-heart" aria-hidden="true"></i> dan rasa ingin tahu.</p>
         </div>
     </footer>
 
-    <script src="js/script.js"></script>
+    <script src="/js/script.js" defer></script>
 </body>
 </html>

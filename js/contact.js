@@ -4,10 +4,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!form || !status) return;
 
     // Show success message after FormSubmit redirects back.
-    if (window.location.search.includes('terkirim=1')) {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('terkirim') === '1' || params.get('success') === 'true') {
         status.innerHTML = `
             <div class="form-alert form-alert--success">
-                <i class="fas fa-check-circle"></i>
+                <i class="fas fa-check-circle" aria-hidden="true"></i>
                 Pesan berhasil dikirim. Terima kasih!
             </div>
         `;
@@ -19,15 +20,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     form.addEventListener('submit', (e) => {
         const action = form.getAttribute('action');
+        const btn = form.querySelector('button[type="submit"]');
+        if (!btn) return;
 
         // FormSubmit works via normal form submission + redirect.
         if (action && action.includes('formsubmit.co')) {
-            const btn = form.querySelector('button[type="submit"]');
             btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim...';
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Mengirim...';
+            form.setAttribute('aria-busy', 'true');
             status.innerHTML = `
                 <div class="form-alert form-alert--success">
-                    <i class="fas fa-paper-plane"></i>
+                    <i class="fas fa-paper-plane" aria-hidden="true"></i>
                     Mengalihkan ke halaman pengiriman...
                 </div>
             `;

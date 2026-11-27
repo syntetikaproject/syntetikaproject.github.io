@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blog — Syntetika Project</title>
     <meta name="description" content="Catatan eksperimen dan proses kreatif Syntetika.">
+    <link rel="canonical" href="https://syntetikaproject.github.io/blog/">
+    <meta property="og:site_name" content="Syntetika Project">
+    <meta property="og:locale" content="id_ID">
     <meta property="og:title" content="Blog — Syntetika Project">
     <meta property="og:description" content="Catatan eksperimen dan proses kreatif Syntetika.">
     <meta property="og:type" content="website">
@@ -13,65 +16,74 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#060606">
     <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/blog.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
-    <nav class="navbar">
+    <a href="#main" class="skip-link">Lewati ke konten</a>
+
+    <nav class="navbar" aria-label="Navigasi utama">
         <div class="nav-container">
             <a href="../index.html" class="nav-logo">Syntetika<span class="dot">.</span></a>
-            <ul class="nav-menu">
+            <ul class="nav-menu" id="primary-menu">
                 <li><a href="../index.html">Beranda</a></li>
                 <li><a href="../artwork.html">Karya</a></li>
                 <li><a href="../projects.html">Proyek</a></li>
-                <li><a href="../lab.html" class="active">Lab</a></li>
+                <li><a href="../lab.html" class="active" aria-current="page">Lab</a></li>
                 <li><a href="../contact.html">Kontak</a></li>
             </ul>
-            <button class="nav-toggle" aria-label="Toggle navigation">
-                <i class="fas fa-bars"></i>
+            <button class="nav-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="primary-menu">
+                <i class="fas fa-bars" aria-hidden="true"></i>
             </button>
         </div>
     </nav>
 
-    <section class="page-header">
-        <div class="container">
-            <h1>Blog</h1>
-            <p>Catatan eksperimen, pameran, proses kreatif & behind the scenes.</p>
-        </div>
-    </section>
+    <main id="main">
+        <section class="page-header">
+            <div class="container">
+                <h1>Blog</h1>
+                <p>Catatan eksperimen, pameran, proses kreatif &amp; behind the scenes.</p>
+            </div>
+        </section>
 
-    <section class="blog-list-section">
-        <div class="container">
-            <div class="blog-actions">
-                <button class="btn btn-outline btn-sm" onclick="clearCache();loadPosts();"><i class="fas fa-sync-alt"></i> Refresh</button>
+        <section class="blog-list-section">
+            <div class="container">
+                <div class="blog-actions">
+                    <button type="button" class="btn btn-outline btn-sm" onclick="clearCache();loadPosts();">
+                        <i class="fas fa-sync-alt" aria-hidden="true"></i> Refresh
+                    </button>
+                </div>
+                <div class="blog-grid" id="blog-grid" aria-live="polite">
+                    <div class="loading"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Memuat post...</div>
+                </div>
             </div>
-            <div class="blog-grid" id="blog-grid">
-                <div class="loading"><i class="fas fa-spinner fa-spin"></i> Loading posts...</div>
-            </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <footer class="footer">
         <div class="container">
             <div class="footer-brand">
-                <span class="footer-logo">Syntetika</span>
-                <p>Project by Danartri — Experimental tools & multimedia experiences.</p>
+                <span class="footer-logo">Syntetika<span class="dot">.</span></span>
+                <p>Project by Danartri — Experimental tools &amp; multimedia experiences.</p>
                 <a href="../assets/Danar%20Syntetika%20Profile.pdf" target="_blank" rel="noopener" class="footer-cv">
-                    <i class="fas fa-file-pdf"></i> Download Profil (PDF)
+                    <i class="fas fa-file-pdf" aria-hidden="true"></i> Download Profil (PDF)
                 </a>
             </div>
             <div class="footer-socials">
-                <a href="https://github.com/danartriyudistira" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                <a href="https://instagram.com/synt.etika" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                <a href="#" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="https://github.com/danartriyudistira" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                <a href="https://instagram.com/synt.etika" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                <a href="https://www.youtube.com/@syntetikaproject" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
             </div>
-            <p class="footer-copy">&copy; 2026 Syntetika Project. Dibuat dengan <i class="fas fa-heart"></i> dan rasa ingin tahu.</p>
+            <p class="footer-copy">&copy; 2026 Syntetika Project. Dibuat dengan <i class="fas fa-heart" aria-hidden="true"></i> dan rasa ingin tahu.</p>
         </div>
     </footer>
 
-    <a href="#" class="back-to-top" aria-label="Back to top">
-        <i class="fas fa-arrow-up"></i>
+    <a href="#" class="back-to-top" aria-label="Kembali ke atas">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
     </a>
 
     <script src="../js/blog.js"></script>
@@ -80,30 +92,33 @@
     const grid = document.getElementById('blog-grid');
 
     function clearCache() {
-        localStorage.removeItem('syntetika_blog_cache');
+        localStorage.removeItem('syntetika_blog_cache_v2');
     }
 
     async function loadPosts() {
-        grid.innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin"></i> Loading posts...</div>';
+        grid.innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Memuat post...</div>';
         try {
             const posts = await fetchPosts();
             if (posts.length === 0) {
                 grid.innerHTML = '<div class="empty">Belum ada post. Buat issue baru di <a href="https://github.com/syntetikaproject/syntetikaproject.github.io/issues" target="_blank" rel="noopener">GitHub</a> dengan label <code>blog</code>.</div>';
                 return;
             }
-            grid.innerHTML = posts.map(p => `
+
+            grid.innerHTML = posts.map((post) => `
                 <article class="blog-card">
                     <div class="blog-card-meta">
-                        ${p.labels.map(l => `<span class="blog-label" style="background:#${l.color}20;color:#${l.color};border-color:#${l.color}40">${l.name}</span>`).join('')}
-                        <time>${formatDate(p.date)}</time>
+                        ${labelsHtml(post.labels)}
+                        <time datetime="${escapeHtml(post.date)}">${formatDate(post.date)}</time>
                     </div>
-                    <h2><a href="post.html?id=${p.id}">${p.title}</a></h2>
-                    <p class="blog-excerpt">${stripHtml(renderMarkdown(p.body))}</p>
-                    <a href="post.html?id=${p.id}" class="blog-read-more">Baca selengkapnya <i class="fas fa-arrow-right"></i></a>
+                    <h2><a href="post.html?id=${encodeURIComponent(post.id)}">${escapeHtml(post.title)}</a></h2>
+                    <p class="blog-excerpt">${escapeHtml(excerpt(post.body, 280))}</p>
+                    <a href="post.html?id=${encodeURIComponent(post.id)}" class="blog-read-more">Baca selengkapnya <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                 </article>
             `).join('');
+
+            if (window.syntetikaReveal) window.syntetikaReveal(grid);
         } catch (e) {
-            grid.innerHTML = `<div class="error"><i class="fas fa-exclamation-triangle"></i> Gagal memuat post. <button onclick="clearCache();loadPosts();">Coba lagi</button></div>`;
+            grid.innerHTML = `<div class="error"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Gagal memuat post. <button type="button" onclick="clearCache();loadPosts();">Coba lagi</button></div>`;
             console.error(e);
         }
     }
@@ -112,3 +127,4 @@
     </script>
 </body>
 </html>
+

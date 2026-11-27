@@ -3,149 +3,179 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Syntetika — Danartri | Audio-Visual Artist & Creative Technologist</title>
+    <title>Syntetika — Danartri | Audio-Visual Artist &amp; Creative Technologist</title>
     <meta name="description" content="Syntetika oleh Danartri — eksplorasi visual, suara, teknologi, dan ruang melalui tools eksperimental dan pengalaman multimedia.">
-    <meta property="og:title" content="Syntetika — Danartri | Audio-Visual Artist & Creative Technologist">
+    <link rel="canonical" href="https://syntetikaproject.github.io/">
+    <meta property="og:site_name" content="Syntetika Project">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:title" content="Syntetika — Danartri | Audio-Visual Artist &amp; Creative Technologist">
     <meta property="og:description" content="Eksplorasi visual, suara, teknologi, dan ruang melalui tools eksperimental dan pengalaman multimedia.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://syntetikaproject.github.io/">
     <meta property="og:image" content="https://syntetikaproject.github.io/images/performance.jpg">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Syntetika — Danartri">
+    <meta name="twitter:description" content="Audio-visual artist &amp; creative technologist.">
+    <meta name="twitter:image" content="https://syntetikaproject.github.io/images/performance.jpg">
     <meta name="theme-color" content="#060606">
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Danartri",
+        "alternateName": "Syntetika",
+        "url": "https://syntetikaproject.github.io/",
+        "image": "https://syntetikaproject.github.io/images/performance.jpg",
+        "jobTitle": "Audio-Visual Artist & Creative Technologist",
+        "sameAs": [
+            "https://github.com/danartriyudistira",
+            "https://instagram.com/synt.etika",
+            "https://www.youtube.com/@syntetikaproject"
+        ]
+    }
+    </script>
 </head>
 <body>
-    <nav class="navbar">
+    <a href="#main" class="skip-link">Lewati ke konten</a>
+
+    <nav class="navbar" aria-label="Navigasi utama">
         <div class="nav-container">
             <a href="index.html" class="nav-logo">Syntetika<span class="dot">.</span></a>
-            <ul class="nav-menu">
-                <li><a href="index.html" class="active">Beranda</a></li>
+            <ul class="nav-menu" id="primary-menu">
+                <li><a href="index.html" class="active" aria-current="page">Beranda</a></li>
                 <li><a href="artwork.html">Karya</a></li>
                 <li><a href="projects.html">Proyek</a></li>
                 <li><a href="lab.html">Lab</a></li>
                 <li><a href="contact.html">Kontak</a></li>
             </ul>
-            <button class="nav-toggle" aria-label="Toggle navigation">
-                <i class="fas fa-bars"></i>
+            <button class="nav-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="primary-menu">
+                <i class="fas fa-bars" aria-hidden="true"></i>
             </button>
         </div>
     </nav>
 
-    <section id="home" class="hero">
-        <canvas id="hero-canvas" class="hero-canvas"></canvas>
-        <div class="hero-bg"></div>
-        <div class="hero-content">
-            <p class="hero-label">DANARTRI</p>
-            <h1 class="hero-name">Syntetika</h1>
-            <p class="hero-subtitle">Audio-Visual Artist & Creative Technologist</p>
-            <p class="hero-tagline"><span id="typed-text"></span><span class="cursor">|</span></p>
-            <p class="hero-desc">
-                Eksplorasi di persimpangan visual, suara, teknologi, dan ruang melalui
-                tools eksperimental, sistem generatif, dan pengalaman multimedia.
-            </p>
-            <div class="hero-buttons">
-                <a href="artwork.html" class="btn btn-primary">Lihat Karya</a>
-                <a href="contact.html" class="btn btn-outline">Hubungi Saya</a>
+    <main id="main">
+        <section id="home" class="hero">
+            <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+            <div class="hero-bg" aria-hidden="true"></div>
+            <div class="hero-content">
+                <p class="hero-label">DANARTRI</p>
+                <h1 class="hero-name">Syntetika</h1>
+                <p class="hero-subtitle">Audio-Visual Artist &amp; Creative Technologist</p>
+                <p class="hero-tagline"><span id="typed-text"></span><span class="cursor" aria-hidden="true">|</span></p>
+                <p class="hero-desc">
+                    Eksplorasi di persimpangan visual, suara, teknologi, dan ruang melalui
+                    tools eksperimental, sistem generatif, dan pengalaman multimedia.
+                </p>
+                <div class="hero-buttons">
+                    <a href="artwork.html" class="btn btn-primary">Lihat Karya</a>
+                    <a href="contact.html" class="btn btn-outline">Hubungi Saya</a>
+                </div>
+                <div class="hero-socials">
+                    <a href="https://github.com/danartriyudistira" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                    <a href="https://instagram.com/synt.etika" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                    <a href="https://www.youtube.com/@syntetikaproject" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                </div>
             </div>
-            <div class="hero-socials">
-                <a href="https://github.com/danartriyudistira" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                <a href="https://instagram.com/synt.etika" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                <a href="#" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">Tentang</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>
-                        Melalui <strong>Syntetika</strong>, saya mengeksplorasi teknologi sebagai medium kreatif
-                        dengan menggabungkan visual interaktif, synthesizer, real-time media, spatial experience,
-                        dan instalasi multimedia.
-                    </p>
-                    <p>
-                        Praktik saya berfokus pada pengembangan sistem dan pengalaman yang responsif terhadap
-                        ruang serta audiens — mulai dari audiovisual performance, video mapping, projection art,
-                        interactive installation, generative visual system, hingga creative technology development.
-                    </p>
-                    <div class="about-practices">
-                        <span>Audiovisual Performance</span>
-                        <span>Video Mapping</span>
-                        <span>Generative Visual</span>
-                        <span>Interactive Installation</span>
-                        <span>Creative Coding</span>
+        <section id="about" class="about">
+            <div class="container">
+                <h2 class="section-title">Tentang</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>
+                            Melalui <strong>Syntetika</strong>, saya mengeksplorasi teknologi sebagai medium kreatif
+                            dengan menggabungkan visual interaktif, synthesizer, real-time media, spatial experience,
+                            dan instalasi multimedia.
+                        </p>
+                        <p>
+                            Praktik saya berfokus pada pengembangan sistem dan pengalaman yang responsif terhadap
+                            ruang serta audiens — mulai dari audiovisual performance, video mapping, projection art,
+                            interactive installation, generative visual system, hingga creative technology development.
+                        </p>
+                        <div class="about-practices">
+                            <span>Audiovisual Performance</span>
+                            <span>Video Mapping</span>
+                            <span>Generative Visual</span>
+                            <span>Interactive Installation</span>
+                            <span>Creative Coding</span>
+                        </div>
+                    </div>
+                    <div class="about-image">
+                        <img src="images/performance.jpg" width="1280" height="960" alt="Syntetika tampil dalam sebuah performance audio-visual" loading="lazy" decoding="async">
                     </div>
                 </div>
-                <div class="about-image">
-                    <img src="images/performance.jpg" alt="Syntetika Performance">
+            </div>
+        </section>
+
+        <section id="lab" class="lab-teaser">
+            <div class="container">
+                <h2 class="section-title">Dari Lab</h2>
+                <p class="section-subtitle">Eksperimen, tools, dan catatan proses.</p>
+                <div class="lab-teaser-grid">
+                    <a href="editor/" class="lab-teaser-card">
+                        <div class="lab-teaser-icon"><i class="fas fa-code" aria-hidden="true"></i></div>
+                        <h3>Shader Editor</h3>
+                        <p>Edit shader real-time langsung di browser untuk eksperimen visual.</p>
+                        <span class="lab-teaser-link">Buka Editor <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                    </a>
+                    <a href="blog/" class="lab-teaser-card">
+                        <div class="lab-teaser-icon"><i class="fas fa-book-open" aria-hidden="true"></i></div>
+                        <h3>Catatan Proses</h3>
+                        <p>Tulisan tentang eksperimen, kegagalan, temuan, dan behind the scenes.</p>
+                        <span class="lab-teaser-link">Baca Blog <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                    </a>
+                    <a href="lab.html" class="lab-teaser-card">
+                        <div class="lab-teaser-icon"><i class="fas fa-flask" aria-hidden="true"></i></div>
+                        <h3>Eksperimen</h3>
+                        <p>Kumpulan uji coba visual, audio, dan interaksi yang sedang berjalan.</p>
+                        <span class="lab-teaser-link">Jelajahi Lab <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                    </a>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="lab" class="lab-teaser">
-        <div class="container">
-            <h2 class="section-title">Dari Lab</h2>
-            <p class="section-subtitle">Eksperimen, tools, dan catatan proses.</p>
-            <div class="lab-teaser-grid">
-                <a href="editor/" class="lab-teaser-card" target="_blank" rel="noopener">
-                    <div class="lab-teaser-icon"><i class="fas fa-code"></i></div>
-                    <h3>Shader Editor</h3>
-                    <p>Edit shader real-time langsung di browser untuk eksperimen visual.</p>
-                    <span class="lab-teaser-link">Buka Editor <i class="fas fa-arrow-right"></i></span>
-                </a>
-                <a href="blog/" class="lab-teaser-card">
-                    <div class="lab-teaser-icon"><i class="fas fa-book-open"></i></div>
-                    <h3>Catatan Proses</h3>
-                    <p>Tulisan tentang eksperimen, kegagalan, temuan, dan behind the scenes.</p>
-                    <span class="lab-teaser-link">Baca Blog <i class="fas fa-arrow-right"></i></span>
-                </a>
-                <a href="lab.html" class="lab-teaser-card">
-                    <div class="lab-teaser-icon"><i class="fas fa-flask"></i></div>
-                    <h3>Eksperimen</h3>
-                    <p>Kumpulan uji coba visual, audio, dan interaksi yang sedang berjalan.</p>
-                    <span class="lab-teaser-link">Jelajahi Lab <i class="fas fa-arrow-right"></i></span>
-                </a>
+        <section id="contact-cta" class="contact-cta">
+            <div class="container">
+                <h2 class="section-title">Mari Berkolaborasi</h2>
+                <p class="section-subtitle">Tertarik dengan karya atau punya ide bersama?</p>
+                <a href="contact.html" class="btn btn-primary">Hubungi Saya</a>
             </div>
-        </div>
-    </section>
-
-    <section id="contact-cta" class="contact-cta">
-        <div class="container">
-            <h2 class="section-title">Mari Berkolaborasi</h2>
-            <p class="section-subtitle">Tertarik dengan karya atau punya ide bersama?</p>
-            <a href="contact.html" class="btn btn-primary">Hubungi Saya</a>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <footer class="footer">
         <div class="container">
             <div class="footer-brand">
-                <span class="footer-logo">Syntetika</span>
-                <p>Project by Danartri — Experimental tools & multimedia experiences.</p>
+                <span class="footer-logo">Syntetika<span class="dot">.</span></span>
+                <p>Project by Danartri — Experimental tools &amp; multimedia experiences.</p>
                 <a href="assets/Danar%20Syntetika%20Profile.pdf" target="_blank" rel="noopener" class="footer-cv">
-                    <i class="fas fa-file-pdf"></i> Download Profil (PDF)
+                    <i class="fas fa-file-pdf" aria-hidden="true"></i> Download Profil (PDF)
                 </a>
             </div>
             <div class="footer-socials">
-                <a href="https://github.com/danartriyudistira" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                <a href="https://instagram.com/synt.etika" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                <a href="#" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="https://github.com/danartriyudistira" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                <a href="https://instagram.com/synt.etika" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                <a href="https://www.youtube.com/@syntetikaproject" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
             </div>
-            <p class="footer-copy">&copy; 2026 Syntetika Project. Dibuat dengan <i class="fas fa-heart"></i> dan rasa ingin tahu.</p>
+            <p class="footer-copy">&copy; 2026 Syntetika Project. Dibuat dengan <i class="fas fa-heart" aria-hidden="true"></i> dan rasa ingin tahu.</p>
         </div>
     </footer>
 
-    <a href="#home" class="back-to-top" aria-label="Back to top">
-        <i class="fas fa-arrow-up"></i>
+    <a href="#" class="back-to-top" aria-label="Kembali ke atas">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
     </a>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="js/three-bg.js"></script>
-    <script src="js/script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+    <script src="js/three-bg.js" defer></script>
+    <script src="js/script.js" defer></script>
 </body>
 </html>
+

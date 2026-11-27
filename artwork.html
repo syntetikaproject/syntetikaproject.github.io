@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Karya — Syntetika Project</title>
     <meta name="description" content="Portofolio karya audio-visual Syntetika oleh Danartri.">
+    <link rel="canonical" href="https://syntetikaproject.github.io/artwork.html">
+    <meta property="og:site_name" content="Syntetika Project">
+    <meta property="og:locale" content="id_ID">
     <meta property="og:title" content="Karya — Syntetika Project">
     <meta property="og:description" content="Portofolio karya audio-visual Syntetika oleh Danartri.">
     <meta property="og:type" content="website">
@@ -13,87 +16,95 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#060606">
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/artwork.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
-    <nav class="navbar">
+    <a href="#main" class="skip-link">Lewati ke konten</a>
+
+    <nav class="navbar" aria-label="Navigasi utama">
         <div class="nav-container">
             <a href="index.html" class="nav-logo">Syntetika<span class="dot">.</span></a>
-            <ul class="nav-menu">
+            <ul class="nav-menu" id="primary-menu">
                 <li><a href="index.html">Beranda</a></li>
-                <li><a href="artwork.html" class="active">Karya</a></li>
+                <li><a href="artwork.html" class="active" aria-current="page">Karya</a></li>
                 <li><a href="projects.html">Proyek</a></li>
                 <li><a href="lab.html">Lab</a></li>
                 <li><a href="contact.html">Kontak</a></li>
             </ul>
-            <button class="nav-toggle" aria-label="Toggle navigation">
-                <i class="fas fa-bars"></i>
+            <button class="nav-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="primary-menu">
+                <i class="fas fa-bars" aria-hidden="true"></i>
             </button>
         </div>
     </nav>
 
-    <section class="page-header">
-        <div class="container">
-            <h1>Karya</h1>
-            <p>Visual, instalasi, dan performa audio-visual.</p>
-        </div>
-    </section>
-
-    <section class="artwork-section">
-        <div class="container">
-            <div class="artwork-filter" id="artwork-filter">
-                <button class="active" data-filter="all">Semua</button>
-                <button data-filter="projection">Projection Mapping</button>
-                <button data-filter="generative">Generative Visual</button>
-                <button data-filter="performance">Live Performance</button>
-                <button data-filter="installation">Interactive Installation</button>
+    <main id="main">
+        <section class="page-header">
+            <div class="container">
+                <h1>Karya</h1>
+                <p>Visual, instalasi, dan performa audio-visual.</p>
             </div>
+        </section>
 
-            <div class="artwork-grid" id="artwork-grid">
-                <div class="loading"><i class="fas fa-spinner fa-spin"></i> Memuat karya...</div>
+        <section class="artwork-section" aria-labelledby="artwork-heading">
+            <h2 id="artwork-heading" class="sr-only">Daftar karya</h2>
+            <div class="container">
+                <div class="artwork-filter" id="artwork-filter" role="group" aria-label="Filter kategori karya">
+                    <button type="button" class="active" data-filter="all" aria-pressed="true">Semua</button>
+                    <button type="button" data-filter="projection" aria-pressed="false">Projection Mapping</button>
+                    <button type="button" data-filter="generative" aria-pressed="false">Generative Visual</button>
+                    <button type="button" data-filter="performance" aria-pressed="false">Live Performance</button>
+                    <button type="button" data-filter="installation" aria-pressed="false">Interactive Installation</button>
+                </div>
+
+                <div class="artwork-grid" id="artwork-grid">
+                    <div class="loading"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Memuat karya...</div>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <div class="lightbox" id="lightbox" aria-hidden="true">
-        <button class="lightbox-close" aria-label="Tutup"><i class="fas fa-times"></i></button>
-        <div class="lightbox-content">
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" inert>
+        <button class="lightbox-close" type="button" aria-label="Tutup"><i class="fas fa-times" aria-hidden="true"></i></button>
+        <div class="lightbox-content" tabindex="-1">
             <div class="lightbox-media" id="lightbox-media"></div>
             <div class="lightbox-info">
                 <span class="lightbox-category" id="lightbox-category"></span>
-                    <h2 id="lightbox-title"></h2>
-                    <p id="lightbox-desc"></p>
-                    <a href="#" id="lightbox-video" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><i class="fab fa-youtube"></i> Tonton video</a>
-                    <span class="lightbox-year" id="lightbox-year"></span>
-                </div>
+                <h2 id="lightbox-title">Detail karya</h2>
+                <p id="lightbox-desc"></p>
+                <a href="#" id="lightbox-video" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><i class="fab fa-youtube" aria-hidden="true"></i> Tonton video</a>
+                <span class="lightbox-year" id="lightbox-year"></span>
+            </div>
         </div>
     </div>
 
     <footer class="footer">
         <div class="container">
             <div class="footer-brand">
-                <span class="footer-logo">Syntetika</span>
-                <p>Project by Danartri — Experimental tools & multimedia experiences.</p>
+                <span class="footer-logo">Syntetika<span class="dot">.</span></span>
+                <p>Project by Danartri — Experimental tools &amp; multimedia experiences.</p>
                 <a href="assets/Danar%20Syntetika%20Profile.pdf" target="_blank" rel="noopener" class="footer-cv">
-                    <i class="fas fa-file-pdf"></i> Download Profil (PDF)
+                    <i class="fas fa-file-pdf" aria-hidden="true"></i> Download Profil (PDF)
                 </a>
             </div>
             <div class="footer-socials">
-                <a href="https://github.com/danartriyudistira" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                <a href="https://instagram.com/synt.etika" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                <a href="#" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="https://github.com/danartriyudistira" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                <a href="https://instagram.com/synt.etika" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                <a href="https://www.youtube.com/@syntetikaproject" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
             </div>
-            <p class="footer-copy">&copy; 2026 Syntetika Project. Dibuat dengan <i class="fas fa-heart"></i> dan rasa ingin tahu.</p>
+            <p class="footer-copy">&copy; 2026 Syntetika Project. Dibuat dengan <i class="fas fa-heart" aria-hidden="true"></i> dan rasa ingin tahu.</p>
         </div>
     </footer>
 
-    <a href="#home" class="back-to-top" aria-label="Back to top">
-        <i class="fas fa-arrow-up"></i>
+    <a href="#" class="back-to-top" aria-label="Kembali ke atas">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
     </a>
 
-    <script src="js/script.js"></script>
-    <script src="js/artwork.js"></script>
+    <script src="js/script.js" defer></script>
+    <script src="js/artwork.js" defer></script>
 </body>
 </html>

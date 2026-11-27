@@ -4,139 +4,149 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lab — Syntetika Project</title>
-    <meta name="description" content="Lab Syntetika — eksperimen shader, tools, dan catatan proses.">
+    <meta name="description" content="Eksperimen, tools, dan catatan proses Syntetika.">
+    <link rel="canonical" href="https://syntetikaproject.github.io/lab.html">
+    <meta property="og:site_name" content="Syntetika Project">
+    <meta property="og:locale" content="id_ID">
     <meta property="og:title" content="Lab — Syntetika Project">
-    <meta property="og:description" content="Ruang eksperimen shader, tools, dan catatan proses Syntetika.">
+    <meta property="og:description" content="Eksperimen, tools, dan catatan proses Syntetika.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://syntetikaproject.github.io/lab.html">
     <meta property="og:image" content="https://syntetikaproject.github.io/images/performance.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#060606">
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/lab.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
-    <nav class="navbar">
+    <a href="#main" class="skip-link">Lewati ke konten</a>
+
+    <nav class="navbar" aria-label="Navigasi utama">
         <div class="nav-container">
             <a href="index.html" class="nav-logo">Syntetika<span class="dot">.</span></a>
-            <ul class="nav-menu">
+            <ul class="nav-menu" id="primary-menu">
                 <li><a href="index.html">Beranda</a></li>
                 <li><a href="artwork.html">Karya</a></li>
                 <li><a href="projects.html">Proyek</a></li>
-                <li><a href="lab.html" class="active">Lab</a></li>
+                <li><a href="lab.html" class="active" aria-current="page">Lab</a></li>
                 <li><a href="contact.html">Kontak</a></li>
             </ul>
-            <button class="nav-toggle" aria-label="Toggle navigation">
-                <i class="fas fa-bars"></i>
+            <button class="nav-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="primary-menu">
+                <i class="fas fa-bars" aria-hidden="true"></i>
             </button>
         </div>
     </nav>
 
-    <section class="page-header">
-        <div class="container">
-            <h1>Lab</h1>
-            <p>Ruang eksperimen, tools, dan catatan proses.</p>
-        </div>
-    </section>
+    <main id="main">
+        <section class="page-header">
+            <div class="container">
+                <h1>Lab</h1>
+                <p>Ruang eksperimen, tools, dan catatan proses.</p>
+            </div>
+        </section>
 
-    <section class="lab-section">
-        <div class="container">
-            <!-- Shader Editor Preview -->
-            <div class="lab-block">
-                <div class="lab-block-header">
-                    <span class="project-badge">TOOL</span>
-                    <h2>Shader Editor</h2>
-                    <p>Edit shader GLSL real-time langsung di browser. Cocok untuk eksplorasi visual dan prototyping efek.</p>
-                </div>
-                <div class="shader-preview">
-                    <div class="shader-preview-visual">
-                        <i class="fas fa-code"></i>
-                        <span>Syntetika Shader Editor</span>
+        <section class="lab-section">
+            <div class="container">
+                <!-- Shader Editor Preview -->
+                <div class="lab-block">
+                    <div class="lab-block-header">
+                        <span class="project-badge">TOOL</span>
+                        <h2>Shader Editor</h2>
+                        <p>Edit shader GLSL real-time langsung di browser. Cocok untuk eksplorasi visual dan prototyping efek.</p>
                     </div>
-                    <div class="shader-preview-info">
-                        <h3>Mulai Eksperimen</h3>
-                        <p>Editor ini menggunakan Monaco Editor dan renderer WebGL. Semua proses berjalan di browser, tanpa instalasi.</p>
-                        <a href="editor/" target="_blank" rel="noopener" class="btn btn-primary">
-                            <i class="fas fa-external-link-alt"></i> Buka Shader Editor
-                        </a>
+                    <div class="shader-preview">
+                        <div class="shader-preview-visual">
+                            <i class="fas fa-code" aria-hidden="true"></i>
+                            <span>Syntetika Shader Editor</span>
+                        </div>
+                        <div class="shader-preview-info">
+                            <h3>Mulai Eksperimen</h3>
+                            <p>Editor ini menggunakan Monaco Editor dan renderer WebGL. Semua proses berjalan di browser, tanpa instalasi.</p>
+                            <a href="editor/" target="_blank" rel="noopener" class="btn btn-primary">
+                                <i class="fas fa-external-link-alt" aria-hidden="true"></i> Buka Shader Editor
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experiments -->
+                <div class="lab-block">
+                    <div class="lab-block-header">
+                        <span class="project-badge">WIP</span>
+                        <h2>Eksperimen</h2>
+                        <p>Kumpulan uji coba visual, audio, dan interaksi yang sedang berjalan.</p>
+                    </div>
+                    <div class="lab-grid">
+                        <div class="lab-card">
+                            <div class="lab-card-visual lab-visual--1">
+                                <i class="fas fa-wave-square" aria-hidden="true"></i>
+                            </div>
+                            <h3>Audio Reactive Visual</h3>
+                            <p>Visual yang merespons input audio secara real-time menggunakan Web Audio API dan WebGL.</p>
+                            <span class="lab-status lab-status--wip">Work in Progress</span>
+                        </div>
+                        <div class="lab-card">
+                            <div class="lab-card-visual lab-visual--2">
+                                <i class="fas fa-project-diagram" aria-hidden="true"></i>
+                            </div>
+                            <h3>Generative Mesh</h3>
+                            <p>Eksplorasi bentuk dan noise untuk menghasilkan geometri yang terus berubah.</p>
+                            <span class="lab-status lab-status--wip">Work in Progress</span>
+                        </div>
+                        <div class="lab-card">
+                            <div class="lab-card-visual lab-visual--3">
+                                <i class="fas fa-hand-pointer" aria-hidden="true"></i>
+                            </div>
+                            <h3>Interactive Projection</h3>
+                            <p>Prototipe sistem proyeksi interaktif untuk instalasi ruang.</p>
+                            <span class="lab-status lab-status--concept">Concept</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Process Notes -->
+                <div class="lab-block">
+                    <div class="lab-block-header">
+                        <span class="project-badge">NOTES</span>
+                        <h2>Catatan Proses</h2>
+                        <p>Tulisan terbaru dari blog.</p>
+                    </div>
+                    <div class="lab-notes" id="lab-notes" aria-live="polite">
+                        <div class="loading"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Memuat catatan...</div>
+                    </div>
+                    <div class="lab-notes-more">
+                        <a href="blog/" class="btn btn-outline btn-sm">Lihat Semua Catatan <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                     </div>
                 </div>
             </div>
-
-            <!-- Experiments -->
-            <div class="lab-block">
-                <div class="lab-block-header">
-                    <span class="project-badge">WIP</span>
-                    <h2>Eksperimen</h2>
-                    <p>Kumpulan uji coba visual, audio, dan interaksi yang sedang berjalan.</p>
-                </div>
-                <div class="lab-grid">
-                    <div class="lab-card">
-                        <div class="lab-card-visual" style="background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);">
-                            <i class="fas fa-wave-square"></i>
-                        </div>
-                        <h3>Audio Reactive Visual</h3>
-                        <p>Visual yang merespons input audio secara real-time menggunakan Web Audio API dan WebGL.</p>
-                        <span class="lab-status lab-status--wip">Work in Progress</span>
-                    </div>
-                    <div class="lab-card">
-                        <div class="lab-card-visual" style="background: linear-gradient(135deg, #1a1a2e, #0f3460, #16213e);">
-                            <i class="fas fa-project-diagram"></i>
-                        </div>
-                        <h3>Generative Mesh</h3>
-                        <p>Eksplorasi bentuk dan noise untuk menghasilkan geometri yang terus berubah.</p>
-                        <span class="lab-status lab-status--wip">Work in Progress</span>
-                    </div>
-                    <div class="lab-card">
-                        <div class="lab-card-visual" style="background: linear-gradient(135deg, #240b36, #c31432);">
-                            <i class="fas fa-hand-pointer"></i>
-                        </div>
-                        <h3>Interactive Projection</h3>
-                        <p>Prototipe sistem proyeksi interaktif untuk instalasi ruang.</p>
-                        <span class="lab-status lab-status--concept">Concept</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Process Notes -->
-            <div class="lab-block">
-                <div class="lab-block-header">
-                    <span class="project-badge">NOTES</span>
-                    <h2>Catatan Proses</h2>
-                    <p>Tulisan terbaru dari blog.</p>
-                </div>
-                <div class="lab-notes" id="lab-notes">
-                    <div class="loading"><i class="fas fa-spinner fa-spin"></i> Memuat catatan...</div>
-                </div>
-                <div class="lab-notes-more">
-                    <a href="blog/" class="btn btn-outline btn-sm">Lihat Semua Catatan <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <footer class="footer">
         <div class="container">
             <div class="footer-brand">
-                <span class="footer-logo">Syntetika</span>
-                <p>Project by Danartri — Experimental tools & multimedia experiences.</p>
+                <span class="footer-logo">Syntetika<span class="dot">.</span></span>
+                <p>Project by Danartri — Experimental tools &amp; multimedia experiences.</p>
                 <a href="assets/Danar%20Syntetika%20Profile.pdf" target="_blank" rel="noopener" class="footer-cv">
-                    <i class="fas fa-file-pdf"></i> Download Profil (PDF)
+                    <i class="fas fa-file-pdf" aria-hidden="true"></i> Download Profil (PDF)
                 </a>
             </div>
             <div class="footer-socials">
-                <a href="https://github.com/danartriyudistira" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                <a href="https://instagram.com/synt.etika" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                <a href="#" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="https://github.com/danartriyudistira" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                <a href="https://instagram.com/synt.etika" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                <a href="https://www.youtube.com/@syntetikaproject" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
             </div>
-            <p class="footer-copy">&copy; 2026 Syntetika Project. Dibuat dengan <i class="fas fa-heart"></i> dan rasa ingin tahu.</p>
+            <p class="footer-copy">&copy; 2026 Syntetika Project. Dibuat dengan <i class="fas fa-heart" aria-hidden="true"></i> dan rasa ingin tahu.</p>
         </div>
     </footer>
 
-    <a href="#home" class="back-to-top" aria-label="Back to top">
-        <i class="fas fa-arrow-up"></i>
+    <a href="#" class="back-to-top" aria-label="Kembali ke atas">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
     </a>
 
     <script src="js/blog.js"></script>
@@ -159,22 +169,24 @@
                 return;
             }
 
-            container.innerHTML = latest.map(p => `
+            container.innerHTML = latest.map((post) => `
                 <article class="lab-note">
                     <div class="lab-note-meta">
-                        ${p.labels.map(l => `<span class="blog-label" style="background:#${l.color}20;color:#${l.color};border-color:#${l.color}40">${l.name}</span>`).join('')}
-                        <time>${formatDate(p.date)}</time>
+                        ${labelsHtml(post.labels)}
+                        <time datetime="${escapeHtml(post.date)}">${formatDate(post.date)}</time>
                     </div>
-                    <h3><a href="blog/post.html?id=${p.id}">${p.title}</a></h3>
-                    <p>${stripHtml(renderMarkdown(p.body))}</p>
-                    <a href="blog/post.html?id=${p.id}" class="lab-note-link">Baca selengkapnya <i class="fas fa-arrow-right"></i></a>
+                    <h3><a href="blog/post.html?id=${encodeURIComponent(post.id)}">${escapeHtml(post.title)}</a></h3>
+                    <p>${escapeHtml(excerpt(post.body, 180))}</p>
+                    <a href="blog/post.html?id=${encodeURIComponent(post.id)}" class="lab-note-link">Baca selengkapnya <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                 </article>
             `).join('');
+
+            if (window.syntetikaReveal) window.syntetikaReveal(container);
         } catch (e) {
             container.innerHTML = `
                 <div class="error">
-                    <i class="fas fa-exclamation-triangle"></i> Gagal memuat catatan.
-                    <button onclick="location.reload()">Coba lagi</button>
+                    <i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Gagal memuat catatan.
+                    <button type="button" onclick="location.reload()">Coba lagi</button>
                 </div>
             `;
             console.error(e);
