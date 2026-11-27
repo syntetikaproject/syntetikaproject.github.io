@@ -15,7 +15,7 @@ Guidelines for AI agents working on this repository.
 ```
 index.html        → Beranda / Profil
 artwork.html      → Portofolio karya
-projects.html     → Tools & platform
+projects.html     → Syntetika Engine landing page
 lab.html          → Eksperimen & catatan proses
 contact.html      → Form kontak
 blog/             → Blog
@@ -30,7 +30,7 @@ editor/           → Shader Editor app
 
 ### Styling
 - Use `css/style.css` for shared components.
-- Add page-specific styles in separate files: `css/artwork.css`, `css/lab.css`, `css/contact.css`, etc.
+- Add page-specific styles in separate files: `css/artwork.css`, `css/lab.css`, `css/contact.css`, `css/engine.css`, etc.
 - CSS variables are defined in `:root` in `css/style.css`.
 - Accent colors: cyan (`#00e5ff`) and purple (`#7c4dff`).
 - Dark theme; avoid introducing light-mode-only styles without explicit request.
@@ -62,8 +62,10 @@ Edit `js/artwork.js` and add an object to `ARTWORKS`.
 ### Add a blog post
 Create a GitHub Issue with the label `blog`.
 
-### Update project list
-Edit `projects.html`.
+### Update the Syntetika Engine page
+Edit `projects.html`, `css/engine.css`, `js/engine.js`, and `js/engine-visual.js`.
+Download links point to the `syntetika-engine` GitHub Releases assets.
+Update `images/engine/syntetika-engine.png` when the app UI changes.
 
 ### Deploy
 Push to `main` branch on GitHub Pages.
