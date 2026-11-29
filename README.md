@@ -49,19 +49,24 @@ Instagram URL in `index.html`.
 1. Replace `images/engine/syntetika-engine.png` with a new screenshot (16:9, 1920×1080 is ideal).
 2. Keep the `width` and `height` attributes in `index.html` in sync with the real image size.
 
-## Update download links
+## Download links (always latest)
 
-The buttons point to verified assets of the current release:
+The buttons start at:
 
 ```
-https://github.com/danartriyudistira/syntetika-engine/releases/download/v1.0.0/Syntetika-Engine-Setup-1.0.0-x64.exe
-https://github.com/danartriyudistira/syntetika-engine/releases/download/v1.0.0/Syntetika-Engine-1.0.0-arm64.dmg
+https://github.com/danartriyudistira/syntetika-engine/releases/latest
 ```
 
-When a new version ships, update the tag (`v1.0.0`), file names, sizes, version text, and
-release-notes links in `index.html`. Never invent asset URLs — check the release page first:
+On page load, `js/engine.js` asks the GitHub Releases API for the newest stable release and
+rewrites both buttons to the actual Windows `.exe` and macOS arm64 `.dmg` assets. It also
+updates the version labels and file sizes. The result is cached in `sessionStorage` for 10
+minutes.
 
-https://github.com/danartriyudistira/syntetika-engine/releases
+If the API is unavailable or rate-limited, the buttons stay on the `releases/latest` page,
+which always opens the newest release. No manual version bump is needed for the links.
+
+The static labels in `index.html` are only the pre-hydration fallback; update them when you
+want the no-JS state to match the current release. Never invent asset URLs.
 
 ## Generative visuals
 

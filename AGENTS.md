@@ -54,7 +54,8 @@ images/engine/      → screenshot + favicon
 
 ### External Links
 - Use `target="_blank" rel="noopener"` for external links.
-- Download buttons point to verified `syntetika-engine` release assets.
+- Download buttons use the `syntetika-engine` `releases/latest` page as a fallback and are
+  upgraded to the latest stable release assets by `js/engine.js` (GitHub API).
 
 ## Common Tasks
 
