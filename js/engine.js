@@ -6,8 +6,8 @@
     'use strict';
 
     const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const RELEASE_API = 'https://api.github.com/repos/danartriyudistira/syntetika-engine/releases/latest';
-    const RELEASE_CACHE_KEY = 'syntetika_engine_release';
+    const RELEASE_API = 'https://api.github.com/repos/danartriyudistira/syntetika-engine/releases?per_page=8';
+    const RELEASE_CACHE_KEY = 'syntetika_engine_releases_v2';
     const RELEASE_TTL = 10 * 60 * 1000;
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -99,13 +99,19 @@
         update();
     }
 
+    /* =====================================================
+       Latest release: download assets + release log
+       ===================================================== */
+
     function initLatestRelease() {
         const windowsLinks = document.querySelectorAll('[data-download="windows"]');
         const macLinks = document.querySelectorAll('[data-download="macos"]');
-        if (!windowsLinks.length && !macLinks.length) return;
+        const panel = document.querySelector('[data-release]');
+        if (!windowsLinks.length && !macLinks.length && !panel) return;
 
-        fetchLatestRelease().then((release) => {
-            if (!release) return;
+        fetchReleases().then((data) => {
+            if (!data || !data.latest) return;
+            const release = data.latest;
 
             if (release.version) {
                 document.querySelectorAll('[data-engine-version]').forEach((el) => {
@@ -115,10 +121,11 @@
 
             applyAsset(windowsLinks, release.windows, 'windows');
             applyAsset(macLinks, release.macos, 'macos');
+            renderRelease(release, data.history || []);
         });
     }
 
-    async function fetchLatestRelease() {
+    async function fetchReleases() {
         const cached = readReleaseCache();
         if (cached) return cached;
 
@@ -133,12 +140,20 @@
             });
             if (!res.ok) return null;
 
-            const release = await res.json();
-            const assets = Array.isArray(release.assets) ? release.assets : [];
+            const releases = await res.json();
+            if (!Array.isArray(releases)) return null;
+
+            // /releases also contains drafts and pre-releases; keep stable only.
+            const stable = releases.filter((release) => release && !release.draft && !release.prerelease);
+            if (!stable.length) return null;
+
             const data = {
-                version: String(release.tag_name || '').replace(/^v/i, ''),
-                windows: pickAsset(assets, 'windows'),
-                macos: pickAsset(assets, 'macos')
+                latest: normalizeRelease(stable[0]),
+                history: stable.slice(1, 4).map((release) => ({
+                    version: versionOf(release),
+                    url: release.html_url,
+                    publishedAt: release.published_at || release.created_at || ''
+                }))
             };
 
             writeReleaseCache(data);
@@ -149,6 +164,23 @@
         } finally {
             if (timer) window.clearTimeout(timer);
         }
+    }
+
+    function versionOf(release) {
+        return String(release.tag_name || '').replace(/^v/i, '');
+    }
+
+    function normalizeRelease(release) {
+        const assets = Array.isArray(release.assets) ? release.assets : [];
+        return {
+            version: versionOf(release),
+            name: release.name || '',
+            body: release.body || '',
+            url: release.html_url || 'https://github.com/danartriyudistira/syntetika-engine/releases',
+            publishedAt: release.published_at || release.created_at || '',
+            windows: pickAsset(assets, 'windows'),
+            macos: pickAsset(assets, 'macos')
+        };
     }
 
     function pickAsset(assets, platform) {
@@ -186,6 +218,180 @@
                 el.textContent = size;
             });
         }
+    }
+
+    function renderRelease(release, history) {
+        const panel = document.querySelector('[data-release]');
+        if (!panel) return;
+
+        const body = panel.querySelector('[data-release-body]');
+        if (!body) return;
+
+        const html = renderReleaseNotes(release.body);
+        if (!html) return;
+
+        const versionEl = panel.querySelector('[data-release-version]');
+        if (versionEl) versionEl.textContent = release.version;
+
+        const dateEl = panel.querySelector('[data-release-date]');
+        if (dateEl) dateEl.textContent = formatReleaseDate(release.publishedAt);
+
+        const linkEl = panel.querySelector('[data-release-link]');
+        if (linkEl && /^https:\/\//.test(release.url)) linkEl.href = release.url;
+
+        body.innerHTML = html;
+
+        const historyWrap = panel.querySelector('[data-release-history]');
+        const historyList = panel.querySelector('[data-release-history-list]');
+        if (historyWrap && historyList && history.length) {
+            historyList.innerHTML = history.map((item) => `
+                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener">
+                    ${escapeHtml(item.version)}
+                    <span>${escapeHtml(formatReleaseDate(item.publishedAt))}</span>
+                </a>
+            `).join('');
+            historyWrap.hidden = false;
+        }
+
+        panel.hidden = false;
+    }
+
+    function renderReleaseNotes(markdown) {
+        const source = String(markdown || '')
+            .replace(/\r\n?/g, '\n')
+            // The H1 repeats the release title we already show above.
+            .replace(/^\s*#\s+.*(?:\n+|$)/, '');
+
+        const lines = source.split('\n');
+        const out = [];
+        let list = null;
+        let paragraph = [];
+
+        const flushParagraph = () => {
+            if (!paragraph.length) return;
+            out.push(`<p>${inlineRelease(paragraph.join(' '))}</p>`);
+            paragraph = [];
+        };
+
+        const flushList = () => {
+            if (!list) return;
+            out.push(`<ul>${list.join('')}</ul>`);
+            list = null;
+        };
+
+        let i = 0;
+        while (i < lines.length) {
+            const line = lines[i];
+
+            if (!line.trim()) {
+                flushParagraph();
+                flushList();
+                i++;
+                continue;
+            }
+
+            if (/^\s*>\s?/.test(line)) {
+                flushParagraph();
+                flushList();
+                const quote = [];
+                while (i < lines.length && /^\s*>\s?/.test(lines[i])) {
+                    quote.push(lines[i].replace(/^\s*>\s?/, ''));
+                    i++;
+                }
+                out.push(`<blockquote><p>${inlineRelease(quote.join(' '))}</p></blockquote>`);
+                continue;
+            }
+
+            const heading = line.match(/^\s*#{2,4}\s+(.+)$/);
+            if (heading) {
+                flushParagraph();
+                flushList();
+                out.push(`<h3>${inlineRelease(heading[1])}</h3>`);
+                i++;
+                continue;
+            }
+
+            if (/^\s*(?:-{3,}|\*{3,})\s*$/.test(line)) {
+                flushParagraph();
+                flushList();
+                out.push('<hr>');
+                i++;
+                continue;
+            }
+
+            const bullet = line.match(/^\s*[-*+]\s+(.+)$/);
+            if (bullet) {
+                flushParagraph();
+                if (!list) list = [];
+                list.push(`<li>${inlineRelease(bullet[1])}</li>`);
+                i++;
+                continue;
+            }
+
+            // A wrapped bullet line is folded into the previous item.
+            if (list && /^\s{2,}\S/.test(line)) {
+                const index = list.length - 1;
+                list[index] = list[index].replace(/<\/li>$/, ` ${inlineRelease(line.trim())}</li>`);
+                i++;
+                continue;
+            }
+
+            flushList();
+            paragraph.push(line.trim());
+            i++;
+        }
+
+        flushParagraph();
+        flushList();
+        return out.join('');
+    }
+
+    function inlineRelease(text) {
+        const codes = [];
+        const links = [];
+
+        let out = escapeHtml(text);
+
+        out = out.replace(/`([^`\n]+)`/g, (match, code) => {
+            codes.push(`<code>${code}</code>`);
+            return `\u0001${codes.length - 1}\u0001`;
+        });
+
+        out = out.replace(/!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)/g, (match, alt, src) =>
+            `<img src="${src}" alt="${alt}" loading="lazy" decoding="async">`
+        );
+
+        out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (match, label, href) => {
+            links.push(`<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`);
+            return `\u0002${links.length - 1}\u0002`;
+        });
+
+        out = out
+            .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+            .replace(/__([^_\n]+)__/g, '<strong>$1</strong>')
+            .replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
+
+        out = out.replace(/\u0001(\d+)\u0001/g, (match, index) => codes[Number(index)] || '');
+        out = out.replace(/\u0002(\d+)\u0002/g, (match, index) => links[Number(index)] || '');
+
+        return out;
+    }
+
+    function escapeHtml(value) {
+        return String(value == null ? '' : value).replace(/[&<>"']/g, (char) => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        }[char]));
+    }
+
+    function formatReleaseDate(iso) {
+        const date = new Date(iso);
+        if (Number.isNaN(date.getTime())) return '';
+        const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+        return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
     }
 
     function readReleaseCache() {

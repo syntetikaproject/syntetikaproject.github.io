@@ -65,6 +65,11 @@ minutes.
 If the API is unavailable or rate-limited, the buttons stay on the `releases/latest` page,
 which always opens the newest release. No manual version bump is needed for the links.
 
+The same API response powers the **release log** in the download section: the latest stable
+release notes are rendered with a safe Markdown subset, together with the version, date and
+links to previous stable releases. If the API is unavailable, the release log stays hidden and
+the download buttons remain on the releases page.
+
 The static labels in `index.html` are only the pre-hydration fallback; update them when you
 want the no-JS state to match the current release. Never invent asset URLs.
 
