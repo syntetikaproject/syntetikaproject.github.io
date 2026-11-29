@@ -11,7 +11,7 @@ The site is static HTML/CSS/JavaScript, hosted on GitHub Pages. There is no buil
 
 ```
 index.html          # Syntetika Engine landing page (hero, showcase, features,
-                    # performance, download, footer)
+                    # performance, about, download, footer)
 404.html            # 404 page
 projects.html       # redirect stub to /
 artwork.html        # redirect stub to /
@@ -37,6 +37,12 @@ python -m http.server 8000
 ```
 
 Then open `http://localhost:8000/`.
+
+## About section
+
+`#about` introduces Danartri and the Syntetika project, with a performance photo
+(`images/performance.jpg`) and a link to Instagram `@synt.etika`. Update the copy and the
+Instagram URL in `index.html`.
 
 ## Update the screenshot
 

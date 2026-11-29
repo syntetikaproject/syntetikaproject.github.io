@@ -43,7 +43,7 @@ images/engine/      → screenshot + favicon
 - Dark theme only.
 
 ### Navigation
-- The in-page product nav is `ENGINE | FEATURES | PERFORMANCE | DOWNLOAD` in `.eng-subnav`.
+- The in-page product nav is `ENGINE | FEATURES | PERFORMANCE | ABOUT | DOWNLOAD` in `.eng-subnav`.
 - Keep the active indicator and the sticky offset in sync if the nav height changes.
 - Do not add links back to the archived portfolio pages unless explicitly requested.
 

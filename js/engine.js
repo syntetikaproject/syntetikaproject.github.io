@@ -59,6 +59,7 @@
             { id: 'engine', el: document.getElementById('showcase') },
             { id: 'features', el: document.getElementById('features') },
             { id: 'performance', el: document.getElementById('performance') },
+            { id: 'about', el: document.getElementById('about') },
             { id: 'download', el: document.getElementById('download') }
         ].filter((chapter) => chapter.el);
 
