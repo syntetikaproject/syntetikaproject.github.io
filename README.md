@@ -11,7 +11,7 @@ The site is static HTML/CSS/JavaScript, hosted on GitHub Pages. There is no buil
 
 ```
 index.html          # Syntetika Engine landing page (hero, showcase, features,
-                    # performance, about, download, footer)
+                    # performance, download, about, footer)
 404.html            # 404 page
 projects.html       # redirect stub to /
 artwork.html        # redirect stub to /
