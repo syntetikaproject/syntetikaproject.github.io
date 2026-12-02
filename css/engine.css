@@ -930,6 +930,7 @@ body.engine-body {
 
 .eng-about-media {
     position: relative;
+    align-self: center;
     margin: 0;
     border: 1px solid var(--e-border);
     background: #000;
