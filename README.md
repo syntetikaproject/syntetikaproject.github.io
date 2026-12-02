@@ -41,7 +41,8 @@ Then open `http://localhost:8000/`.
 ## About section
 
 `#about` introduces Danar Triyudistira, Syntetika Performance and Syntetika Engine, with a performance photo
-(`images/performance.jpg`) and a link to Instagram `@synt.etika`. Update the copy and the
+(`images/performance.jpg`), a link to Instagram `@synt.etika`, and a download link to
+`assets/Danar Syntetika Profile.pdf`. Update the copy and the
 Instagram URL in `index.html`.
 
 ## Update the screenshot
