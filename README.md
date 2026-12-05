@@ -49,16 +49,18 @@ Instagram URL in `index.html`.
 
 ## Journal (blog / documentation)
 
-The `Journal` strip below the About profile links pulls the latest posts from this
-repository's GitHub Issues labelled `blog`:
+The `Journal` strip below the About profile links pulls the latest **open issues** from this
+repository. No label is required to publish — labels are optional categories:
 
-https://github.com/syntetikaproject/syntetikaproject.github.io/issues?q=label%3Ablog
+https://github.com/syntetikaproject/syntetikaproject.github.io/issues
 
-- Each card shows its labels, date, title and excerpt.
+- Every open issue becomes a post; closing it removes it from the journal.
+- Each card shows its labels as category badges, plus the date, title and excerpt.
+- The legacy `blog` label is treated as a system label and hidden from the badges.
 - Clicking `Read` opens the full issue body in a sandboxed in-page reader rendered with the safe
   Markdown renderer in `js/blog.js`.
-- Documentation can be published as an issue with the same `blog` label (optionally add a
-  `documentation` label for the badge). No HTML edit is needed.
+- Documentation can be published as a normal open issue, optionally with a `documentation`
+  label for the badge. No HTML edit is needed.
 - Posts are cached in `localStorage` for 2 minutes and the API request bypasses the HTTP cache.
   Use the refresh icon in the journal header to clear the cache and fetch immediately.
 - If the GitHub API is unavailable the journal stays hidden.

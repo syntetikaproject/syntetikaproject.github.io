@@ -66,10 +66,10 @@ Edit `index.html`, `css/engine.css`, `js/engine.js`, and `js/engine-visual.js`.
 Download links and version numbers live in `index.html`.
 
 ### Publish a journal post
-Create a GitHub Issue in this repository with the label `blog`. Use the same label for
-documentation posts (optionally add `documentation`). The journal carousel and reader update
-automatically (2-minute cache; the refresh button forces a fetch); do not hardcode posts in
-`index.html`.
+Create any open GitHub Issue in this repository. No label is required; labels are optional
+category badges. Closing the issue removes it from the journal. The legacy `blog` label is
+hidden from badges. The journal carousel and reader update automatically (2-minute cache; the
+refresh button forces a fetch); do not hardcode posts in `index.html`.
 
 ### Update the screenshot
 Replace `images/engine/syntetika-engine.png` and keep the `width`/`height` attributes in sync.

@@ -1,7 +1,7 @@
 /* Blog data + safe Markdown rendering (GitHub Issues as CMS) */
 const REPO = 'syntetikaproject/syntetikaproject.github.io';
 const API = `https://api.github.com/repos/${REPO}`;
-const CACHE_KEY = 'syntetika_blog_cache_v2';
+const CACHE_KEY = 'syntetika_blog_cache_v3';
 const CACHE_TIME = 2 * 60 * 1000; // 2 menit
 
 /* ===== Utilities ===== */
@@ -422,7 +422,8 @@ async function fetchPosts() {
     const cached = getCache();
     if (cached) return cached;
 
-    const issues = await fetchJSON(`${API}/issues?labels=blog&state=open&per_page=50`);
+    // Every open issue is a post; labels are optional categories.
+    const issues = await fetchJSON(`${API}/issues?state=open&per_page=50`);
     // The issues endpoint also returns pull requests.
     const posts = issues.filter((issue) => !issue.pull_request).map(normalizeIssue);
 
