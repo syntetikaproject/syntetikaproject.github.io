@@ -21,8 +21,10 @@ blog/               # redirect stubs to /
 editor/             # Syntetika Shader Editor app (separate, unlinked)
 css/engine.css      # landing page styles (scoped to html.engine-page)
 css/style.css       # reset, skip link, focus styles, back-to-top
-js/engine.js        # section nav, active state, reveal animations
+js/engine.js        # section nav, release log, journal carousel
 js/engine-visual.js # generative Canvas 2D visuals (no libraries)
+js/blog.js          # GitHub Issues fetch + safe Markdown renderer
+css/blog.css        # post body typography used inside the journal modal
 images/engine/      # app screenshot + favicon
 robots.txt
 sitemap.xml
@@ -44,6 +46,21 @@ Then open `http://localhost:8000/`.
 (`images/performance.jpg`), a link to Instagram `@synt.etika`, and a download link to
 `assets/Danar Syntetika Profile.pdf`. Update the copy and the
 Instagram URL in `index.html`.
+
+## Journal (blog / documentation)
+
+The `Journal` strip below the About profile links pulls the latest posts from this
+repository's GitHub Issues labelled `blog`:
+
+https://github.com/syntetikaproject/syntetikaproject.github.io/issues?q=label%3Ablog
+
+- Each card shows its labels, date, title and excerpt.
+- Clicking `Read` opens the full issue body in a sandboxed in-page reader rendered with the safe
+  Markdown renderer in `js/blog.js`.
+- Documentation can be published as an issue with the same `blog` label (optionally add a
+  `documentation` label for the badge). No HTML edit is needed.
+- Posts are cached in `localStorage` for 5 minutes; if the GitHub API is unavailable the journal
+  stays hidden.
 
 ## Update the screenshot
 

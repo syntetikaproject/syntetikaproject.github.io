@@ -15,6 +15,8 @@
         initSubnav();
         initYear();
         initLatestRelease();
+        initJournal();
+        initPostModal();
     });
 
     function initReveal() {
@@ -412,6 +414,197 @@
         } catch (err) {
             /* Storage can be unavailable; the request still works. */
         }
+    }
+
+    /* =====================================================
+       Journal: blog / documentation carousel + reader
+       ===================================================== */
+
+    let lastFocusedPost = null;
+
+    function initJournal() {
+        const panel = document.querySelector('[data-journal]');
+        const track = document.querySelector('[data-journal-track]');
+        const viewport = document.querySelector('[data-journal-viewport]');
+        if (!panel || !track || !viewport || typeof window.fetchPosts !== 'function') return;
+
+        window.fetchPosts().then((posts) => {
+            if (!Array.isArray(posts) || !posts.length) return;
+            renderJournal(posts, panel, track, viewport);
+        }).catch(() => {
+            /* Leave the journal hidden when the API is unavailable. */
+        });
+    }
+
+    function renderJournal(posts, panel, track, viewport) {
+        track.innerHTML = posts.map((post, index) => `
+            <article class="eng-journal-card" data-post-index="${index}">
+                <div class="eng-journal-meta">
+                    ${typeof window.labelsHtml === 'function' ? window.labelsHtml(post.labels) : ''}
+                    <time datetime="${escapeHtml(post.date)}">${formatReleaseDate(post.date)}</time>
+                </div>
+                <h4>${escapeHtml(post.title)}</h4>
+                <p>${escapeHtml(typeof window.excerpt === 'function' ? window.excerpt(post.body, 150) : '')}</p>
+                <button class="eng-journal-open" type="button" data-post-open="${index}">
+                    Read
+                    <span aria-hidden="true">→</span>
+                </button>
+            </article>
+        `).join('');
+
+        const count = panel.querySelector('[data-journal-count]');
+        if (count) {
+            count.textContent = `${String(posts.length).padStart(2, '0')} POST${posts.length === 1 ? '' : 'S'}`;
+        }
+
+        const prev = panel.querySelector('[data-journal-prev]');
+        const next = panel.querySelector('[data-journal-next]');
+
+        const gap = () => {
+            const style = window.getComputedStyle(track);
+            return parseFloat(style.columnGap || style.gap) || 20;
+        };
+
+        const step = () => {
+            const card = track.querySelector('.eng-journal-card');
+            return card ? card.getBoundingClientRect().width + gap() : viewport.clientWidth;
+        };
+
+        const perView = () => {
+            if (window.innerWidth <= 700) return 1;
+            if (window.innerWidth <= 1100) return 2;
+            return 3;
+        };
+
+        const sync = () => {
+            // When every post fits on screen, let the cards share the row.
+            track.classList.toggle('is-sparse', posts.length <= perView());
+
+            if (!prev || !next) return;
+            const max = viewport.scrollWidth - viewport.clientWidth;
+            prev.disabled = viewport.scrollLeft <= 2;
+            next.disabled = viewport.scrollLeft >= max - 2;
+        };
+
+        const go = (direction) => {
+            viewport.scrollBy({
+                left: step() * direction,
+                behavior: REDUCED ? 'auto' : 'smooth'
+            });
+        };
+
+        if (prev) prev.addEventListener('click', () => go(-1));
+        if (next) next.addEventListener('click', () => go(1));
+        viewport.addEventListener('scroll', () => window.requestAnimationFrame(sync), { passive: true });
+        window.addEventListener('resize', sync);
+
+        track.addEventListener('click', (event) => {
+            const trigger = event.target.closest('[data-post-index]');
+            if (!trigger) return;
+            const post = posts[Number(trigger.getAttribute('data-post-index'))];
+            if (post) openPost(post);
+        });
+
+        panel.hidden = false;
+        sync();
+    }
+
+    function openPost(post) {
+        const modal = document.getElementById('post-modal');
+        if (!modal) return;
+
+        lastFocusedPost = document.activeElement;
+
+        const meta = modal.querySelector('[data-post-meta]');
+        if (meta) {
+            meta.innerHTML = `
+                ${typeof window.labelsHtml === 'function' ? window.labelsHtml(post.labels) : ''}
+                <time datetime="${escapeHtml(post.date)}">${formatReleaseDate(post.date)}</time>
+            `;
+        }
+
+        const title = modal.querySelector('[data-post-title]');
+        if (title) title.textContent = post.title;
+
+        const body = modal.querySelector('[data-post-body]');
+        if (body) {
+            body.innerHTML = typeof window.renderMarkdown === 'function' ? window.renderMarkdown(post.body) : escapeHtml(post.body);
+        }
+
+        const link = modal.querySelector('[data-post-link]');
+        if (link && post.url) link.href = post.url;
+
+        modal.inert = false;
+        modal.classList.add('open');
+        document.documentElement.classList.add('post-open');
+
+        const close = modal.querySelector('.eng-post-close');
+        if (close) {
+            let attempts = 0;
+            const focusClose = () => {
+                close.focus({ preventScroll: true });
+                if (document.activeElement !== close && attempts < 12) {
+                    attempts += 1;
+                    window.setTimeout(focusClose, 30);
+                }
+            };
+            focusClose();
+        }
+    }
+
+    function closePost() {
+        const modal = document.getElementById('post-modal');
+        if (!modal || !modal.classList.contains('open')) return;
+
+        modal.classList.remove('open');
+        modal.inert = true;
+        document.documentElement.classList.remove('post-open');
+
+        if (lastFocusedPost && typeof lastFocusedPost.focus === 'function') {
+            lastFocusedPost.focus({ preventScroll: true });
+        }
+        lastFocusedPost = null;
+    }
+
+    function initPostModal() {
+        const modal = document.getElementById('post-modal');
+        if (!modal || modal.dataset.ready === '1') return;
+        modal.dataset.ready = '1';
+
+        const close = modal.querySelector('.eng-post-close');
+        if (close) close.addEventListener('click', closePost);
+
+        modal.addEventListener('click', (event) => {
+            if (event.target === modal) closePost();
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (!modal.classList.contains('open')) return;
+
+            if (event.key === 'Escape') {
+                closePost();
+                return;
+            }
+
+            if (event.key !== 'Tab') return;
+
+            const focusable = Array.from(
+                modal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+            ).filter((el) => el.offsetParent !== null);
+
+            if (!focusable.length) return;
+
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        });
     }
 
     function initYear() {
