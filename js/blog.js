@@ -2,7 +2,7 @@
 const REPO = 'syntetikaproject/syntetikaproject.github.io';
 const API = `https://api.github.com/repos/${REPO}`;
 const CACHE_KEY = 'syntetika_blog_cache_v2';
-const CACHE_TIME = 5 * 60 * 1000; // 5 menit
+const CACHE_TIME = 2 * 60 * 1000; // 2 menit
 
 /* ===== Utilities ===== */
 
@@ -376,9 +376,18 @@ function setCache(data) {
     }
 }
 
+function clearBlogCache() {
+    try {
+        localStorage.removeItem(CACHE_KEY);
+    } catch (err) {
+        /* Nothing to clear. */
+    }
+}
+
 async function fetchJSON(url) {
     const res = await fetch(url, {
-        headers: { Accept: 'application/vnd.github.v3+json' }
+        headers: { Accept: 'application/vnd.github.v3+json' },
+        cache: 'no-store'
     });
 
     if (!res.ok) {

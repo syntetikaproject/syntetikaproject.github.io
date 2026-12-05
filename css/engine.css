@@ -1426,6 +1426,14 @@ body.engine-body {
     cursor: default;
 }
 
+.eng-journal-refresh.is-loading .eng-journal-refresh-icon {
+    animation: eng-journal-spin 0.8s linear infinite;
+}
+
+@keyframes eng-journal-spin {
+    to { transform: rotate(360deg); }
+}
+
 .eng-journal-viewport {
     overflow-x: auto;
     overflow-y: hidden;

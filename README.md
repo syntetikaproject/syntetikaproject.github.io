@@ -59,8 +59,9 @@ https://github.com/syntetikaproject/syntetikaproject.github.io/issues?q=label%3A
   Markdown renderer in `js/blog.js`.
 - Documentation can be published as an issue with the same `blog` label (optionally add a
   `documentation` label for the badge). No HTML edit is needed.
-- Posts are cached in `localStorage` for 5 minutes; if the GitHub API is unavailable the journal
-  stays hidden.
+- Posts are cached in `localStorage` for 2 minutes and the API request bypasses the HTTP cache.
+  Use the refresh icon in the journal header to clear the cache and fetch immediately.
+- If the GitHub API is unavailable the journal stays hidden.
 
 ## Update the screenshot
 

@@ -426,37 +426,13 @@
         const panel = document.querySelector('[data-journal]');
         const track = document.querySelector('[data-journal-track]');
         const viewport = document.querySelector('[data-journal-viewport]');
+        const refresh = document.querySelector('[data-journal-refresh]');
         if (!panel || !track || !viewport || typeof window.fetchPosts !== 'function') return;
 
-        window.fetchPosts().then((posts) => {
-            if (!Array.isArray(posts) || !posts.length) return;
-            renderJournal(posts, panel, track, viewport);
-        }).catch(() => {
-            /* Leave the journal hidden when the API is unavailable. */
-        });
-    }
-
-    function renderJournal(posts, panel, track, viewport) {
-        track.innerHTML = posts.map((post, index) => `
-            <article class="eng-journal-card" data-post-index="${index}">
-                <div class="eng-journal-meta">
-                    ${typeof window.labelsHtml === 'function' ? window.labelsHtml(post.labels) : ''}
-                    <time datetime="${escapeHtml(post.date)}">${formatReleaseDate(post.date)}</time>
-                </div>
-                <h4>${escapeHtml(post.title)}</h4>
-                <p>${escapeHtml(typeof window.excerpt === 'function' ? window.excerpt(post.body, 150) : '')}</p>
-                <button class="eng-journal-open" type="button" data-post-open="${index}">
-                    Read
-                    <span aria-hidden="true">→</span>
-                </button>
-            </article>
-        `).join('');
+        let posts = [];
+        let loading = false;
 
         const count = panel.querySelector('[data-journal-count]');
-        if (count) {
-            count.textContent = `${String(posts.length).padStart(2, '0')} POST${posts.length === 1 ? '' : 'S'}`;
-        }
-
         const prev = panel.querySelector('[data-journal-prev]');
         const next = panel.querySelector('[data-journal-next]');
 
@@ -477,8 +453,7 @@
         };
 
         const sync = () => {
-            // When every post fits on screen, let the cards share the row.
-            track.classList.toggle('is-sparse', posts.length <= perView());
+            track.classList.toggle('is-sparse', posts.length > 0 && posts.length <= perView());
 
             if (!prev || !next) return;
             const max = viewport.scrollWidth - viewport.clientWidth;
@@ -493,6 +468,62 @@
             });
         };
 
+        const render = () => {
+            track.innerHTML = posts.map((post, index) => `
+                <article class="eng-journal-card" data-post-index="${index}">
+                    <div class="eng-journal-meta">
+                        ${typeof window.labelsHtml === 'function' ? window.labelsHtml(post.labels) : ''}
+                        <time datetime="${escapeHtml(post.date)}">${formatReleaseDate(post.date)}</time>
+                    </div>
+                    <h4>${escapeHtml(post.title)}</h4>
+                    <p>${escapeHtml(typeof window.excerpt === 'function' ? window.excerpt(post.body, 150) : '')}</p>
+                    <button class="eng-journal-open" type="button" data-post-open="${index}">
+                        Read
+                        <span aria-hidden="true">→</span>
+                    </button>
+                </article>
+            `).join('');
+
+            if (count) {
+                count.textContent = `${String(posts.length).padStart(2, '0')} POST${posts.length === 1 ? '' : 'S'}`;
+            }
+
+            panel.hidden = false;
+        };
+
+        const load = (force) => {
+            if (loading) return;
+            loading = true;
+
+            if (refresh) {
+                refresh.disabled = true;
+                refresh.classList.add('is-loading');
+            }
+
+            if (force && typeof window.clearBlogCache === 'function') {
+                window.clearBlogCache();
+            }
+
+            window.fetchPosts()
+                .then((data) => {
+                    if (!Array.isArray(data) || !data.length) return;
+                    posts = data;
+                    render();
+                    viewport.scrollLeft = 0;
+                    window.requestAnimationFrame(sync);
+                })
+                .catch(() => {
+                    /* Keep the current cards if a refresh fails. */
+                })
+                .finally(() => {
+                    loading = false;
+                    if (refresh) {
+                        refresh.disabled = false;
+                        refresh.classList.remove('is-loading');
+                    }
+                });
+        };
+
         if (prev) prev.addEventListener('click', () => go(-1));
         if (next) next.addEventListener('click', () => go(1));
         viewport.addEventListener('scroll', () => window.requestAnimationFrame(sync), { passive: true });
@@ -505,8 +536,9 @@
             if (post) openPost(post);
         });
 
-        panel.hidden = false;
-        sync();
+        if (refresh) refresh.addEventListener('click', () => load(true));
+
+        load(false);
     }
 
     function openPost(post) {

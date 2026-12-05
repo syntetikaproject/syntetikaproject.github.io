@@ -68,7 +68,8 @@ Download links and version numbers live in `index.html`.
 ### Publish a journal post
 Create a GitHub Issue in this repository with the label `blog`. Use the same label for
 documentation posts (optionally add `documentation`). The journal carousel and reader update
-automatically; do not hardcode posts in `index.html`.
+automatically (2-minute cache; the refresh button forces a fetch); do not hardcode posts in
+`index.html`.
 
 ### Update the screenshot
 Replace `images/engine/syntetika-engine.png` and keep the `width`/`height` attributes in sync.
