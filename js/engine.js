@@ -1,13 +1,13 @@
 /* =========================================================
-   Syntetika Engine — page interactions
+   RONA — page interactions
    ========================================================= */
 
 (function () {
     'use strict';
 
     const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const RELEASE_API = 'https://api.github.com/repos/danartriyudistira/syntetika-engine/releases?per_page=8';
-    const RELEASE_CACHE_KEY = 'syntetika_engine_releases_v2';
+    const RELEASE_API = 'https://api.github.com/repos/danartriyudistira/rona/releases?per_page=8';
+    const RELEASE_CACHE_KEY = 'rona_releases_v1';
     const RELEASE_TTL = 10 * 60 * 1000;
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -123,6 +123,7 @@
 
             applyAsset(windowsLinks, release.windows, 'windows');
             applyAsset(macLinks, release.macos, 'macos');
+            updateReleaseBadges(release.prerelease);
             renderRelease(release, data.history || []);
         });
     }
@@ -145,17 +146,25 @@
             const releases = await res.json();
             if (!Array.isArray(releases)) return null;
 
-            // /releases also contains drafts and pre-releases; keep stable only.
-            const stable = releases.filter((release) => release && !release.draft && !release.prerelease);
-            if (!stable.length) return null;
+            // /releases also contains drafts. RONA v0.1.0 is a pre-release, so
+            // prefer the newest stable release and fall back to the newest
+            // published pre-release when no stable release exists yet.
+            const published = releases.filter((release) => release && !release.draft);
+            if (!published.length) return null;
+
+            const stable = published.filter((release) => !release.prerelease);
+            const latest = stable[0] || published[0];
 
             const data = {
-                latest: normalizeRelease(stable[0]),
-                history: stable.slice(1, 4).map((release) => ({
-                    version: versionOf(release),
-                    url: release.html_url,
-                    publishedAt: release.published_at || release.created_at || ''
-                }))
+                latest: normalizeRelease(latest),
+                history: published
+                    .filter((release) => release !== latest)
+                    .slice(0, 3)
+                    .map((release) => ({
+                        version: versionOf(release),
+                        url: release.html_url,
+                        publishedAt: release.published_at || release.created_at || ''
+                    }))
             };
 
             writeReleaseCache(data);
@@ -178,8 +187,9 @@
             version: versionOf(release),
             name: release.name || '',
             body: release.body || '',
-            url: release.html_url || 'https://github.com/danartriyudistira/syntetika-engine/releases',
+            url: release.html_url || 'https://github.com/danartriyudistira/rona/releases',
             publishedAt: release.published_at || release.created_at || '',
+            prerelease: release.prerelease === true,
             windows: pickAsset(assets, 'windows'),
             macos: pickAsset(assets, 'macos')
         };
@@ -188,6 +198,8 @@
     function pickAsset(assets, platform) {
         const candidates = assets.filter((asset) =>
             asset &&
+            typeof asset.name === 'string' &&
+            !/\.sha256$/i.test(asset.name) &&
             typeof asset.browser_download_url === 'string' &&
             /^https:\/\/github\.com\//.test(asset.browser_download_url)
         );
@@ -195,12 +207,14 @@
         let asset = null;
 
         if (platform === 'windows') {
-            asset = candidates.find((a) => /\.exe$/i.test(a.name) && /x64|amd64/i.test(a.name))
-                || candidates.find((a) => /\.exe$/i.test(a.name) && /setup/i.test(a.name))
+            asset = candidates.find((a) => /\.zip$/i.test(a.name) && /win64|windows|x64|amd64/i.test(a.name))
+                || candidates.find((a) => /\.zip$/i.test(a.name))
+                || candidates.find((a) => /\.exe$/i.test(a.name) && /x64|amd64|setup/i.test(a.name))
                 || candidates.find((a) => /\.exe$/i.test(a.name));
         } else {
-            asset = candidates.find((a) => /\.dmg$/i.test(a.name) && /arm64|aarch64/i.test(a.name))
-                || candidates.find((a) => /\.dmg$/i.test(a.name));
+            asset = candidates.find((a) => /\.dmg$/i.test(a.name) && /arm64|aarch64|apple/i.test(a.name))
+                || candidates.find((a) => /\.dmg$/i.test(a.name))
+                || candidates.find((a) => /\.zip$/i.test(a.name) && /arm64|aarch64|apple/i.test(a.name));
         }
 
         if (!asset) return null;
@@ -236,7 +250,9 @@
         if (versionEl) versionEl.textContent = release.version;
 
         const dateEl = panel.querySelector('[data-release-date]');
-        if (dateEl) dateEl.textContent = formatReleaseDate(release.publishedAt);
+        if (dateEl) {
+            dateEl.textContent = formatReleaseDate(release.publishedAt) + (release.prerelease ? ' · EARLY ALPHA' : '');
+        }
 
         const linkEl = panel.querySelector('[data-release-link]');
         if (linkEl && /^https:\/\//.test(release.url)) linkEl.href = release.url;
@@ -256,6 +272,27 @@
         }
 
         panel.hidden = false;
+    }
+
+    function updateReleaseBadges(isPrerelease) {
+        document.querySelectorAll('[data-release-badge]').forEach((badge) => {
+            if (isPrerelease) {
+                badge.hidden = false;
+                badge.textContent = 'Early Alpha';
+                return;
+            }
+
+            badge.hidden = true;
+
+            // Remove the " — " separator so a hidden badge leaves no trailing dash.
+            const parent = badge.parentElement;
+            if (!parent) return;
+            Array.from(parent.childNodes).forEach((node) => {
+                if (node.nodeType === 3 && node.textContent.includes('—')) {
+                    node.textContent = node.textContent.replace(/\s*—\s*/, ' ');
+                }
+            });
+        });
     }
 
     function renderReleaseNotes(markdown) {
